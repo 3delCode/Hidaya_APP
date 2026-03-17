@@ -32,3 +32,4 @@ Thumbs.db
 
 # uploads (لو مش عايز ترفع الملفات اللي اترفعت)
 /backend/uploads/
+"Frontend/public/quran/??????.mp3" 
