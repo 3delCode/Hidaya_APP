@@ -1,0 +1,561 @@
+/* DailyQuestion.css - النسخة النهائية */
+
+.daily-question {
+    background: white;
+    border-radius: 30px;
+    padding: 25px;
+    margin: 15px 0;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    border: 2px solid #d4af37;
+    font-family: 'Cairo', sans-serif;
+    direction: rtl;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ===== رأس السؤال ===== */
+.question-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #d4af37;
+    flex-wrap: wrap;
+}
+
+.header-icon {
+    font-size: 2rem;
+    background: rgba(212, 175, 55, 0.1);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.question-header h3 {
+    color: #0b3b2c;
+    font-size: 1.4rem;
+    margin: 0;
+    flex: 1;
+    font-weight: 700;
+}
+
+.header-badge {
+    background: #d4af37;
+    color: #0b3b2c;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.close-btn {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(212, 175, 55, 0.1);
+    color: #0b3b2c;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: all 0.3s;
+}
+
+.close-btn:hover {
+    background: #d4af37;
+    color: white;
+    transform: rotate(90deg);
+}
+
+/* ===== مؤقت الوقت ===== */
+.time-left {
+    background: #f8f9fa;
+    padding: 15px 20px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 1rem;
+    color: #0b3b2c;
+    border: 1px solid #d4af37;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.timer {
+    background: #0b3b2c;
+    color: #d4af37;
+    padding: 8px 20px;
+    border-radius: 25px;
+    font-weight: bold;
+    font-family: monospace;
+    font-size: 1.2rem;
+}
+
+/* ===== نص السؤال ===== */
+.question-content {
+    margin-bottom: 20px;
+}
+
+.question-text {
+    background: #f8f9fa;
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    position: relative;
+    border-right: 5px solid #d4af37;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+.question-text p {
+    color: #0b3b2c;
+    font-size: 1.3rem;
+    line-height: 1.8;
+    margin: 0;
+    font-weight: 600;
+    text-align: center;
+}
+
+.difficulty-badge {
+    position: absolute;
+    top: -12px;
+    left: 20px;
+    padding: 5px 20px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: white;
+}
+
+.difficulty-badge.سهل {
+    background: #27ae60;
+}
+
+.difficulty-badge.متوسط {
+    background: #f39c12;
+}
+
+.difficulty-badge.صعب {
+    background: #e74c3c;
+}
+
+/* ===== خيارات الإجابة ===== */
+.options-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.option-btn {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 15px;
+    background: white;
+    cursor: pointer;
+    transition: all 0.3s;
+    width: 100%;
+    text-align: right;
+    font-family: 'Cairo', sans-serif;
+    font-size: 1rem;
+    min-height: 80px;
+}
+
+.option-btn:hover:not(:disabled) {
+    border-color: #d4af37;
+    transform: translateX(-5px);
+    background: rgba(212, 175, 55, 0.05);
+}
+
+.option-btn.selected {
+    border-color: #d4af37;
+    background: rgba(212, 175, 55, 0.1);
+}
+
+.option-btn.correct {
+    border-color: #27ae60;
+    background: rgba(39, 174, 96, 0.1);
+}
+
+.option-btn.wrong {
+    border-color: #e74c3c;
+    background: rgba(231, 76, 60, 0.1);
+}
+
+.option-btn:disabled {
+    opacity: 0.8;
+    cursor: not-allowed;
+}
+
+.option-letter {
+    width: 45px;
+    height: 45px;
+    background: #d4af37;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+}
+
+.option-text {
+    flex: 1;
+    text-align: right;
+    color: #0b3b2c;
+    line-height: 1.6;
+    word-break: break-word;
+    font-weight: 500;
+}
+
+.check-mark, .wrong-mark {
+    font-size: 1.5rem;
+    margin-right: 10px;
+    flex-shrink: 0;
+}
+
+/* ===== قسم التفسير ===== */
+.explanation-section {
+    margin: 20px 0;
+}
+
+.explanation-toggle {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, #0b3b2c, #1a5e48);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.explanation-toggle:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(11, 59, 44, 0.3);
+}
+
+.explanation-content {
+    background: rgba(212, 175, 55, 0.05);
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 10px;
+    border-right: 4px solid #d4af37;
+}
+
+.explanation-text {
+    color: #0b3b2c;
+    line-height: 1.8;
+    margin-bottom: 10px;
+}
+
+.reference {
+    color: #666;
+    font-size: 0.9rem;
+    font-style: italic;
+    padding-top: 10px;
+    border-top: 1px dashed #d4af37;
+}
+
+/* ===== تذييل السؤال مع إحصائيات كاملة ===== */
+.question-footer {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 2px solid #d4af37;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* صف الإحصائيات */
+.stats-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+}
+
+.stat-item {
+    background: rgba(212, 175, 55, 0.1);
+    padding: 12px 5px;
+    border-radius: 15px;
+    text-align: center;
+    border: 1px solid #d4af37;
+    transition: all 0.3s;
+    cursor: pointer;
+}
+
+.stat-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.2);
+}
+
+.stat-icon {
+    font-size: 1.3rem;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.stat-value {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #0b3b2c;
+    display: block;
+    line-height: 1.2;
+}
+
+.stat-label {
+    font-size: 0.75rem;
+    color: #666;
+}
+
+/* صف الأزرار */
+.action-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.share-btn, .history-btn {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 12px;
+    background: rgba(212, 175, 55, 0.1);
+    color: #0b3b2c;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 1rem;
+    font-weight: 600;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.share-btn:hover, .history-btn:hover {
+    background: #d4af37;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* ===== تلميح ===== */
+.question-hint {
+    margin-top: 20px;
+    padding: 12px;
+    background: rgba(212, 175, 55, 0.1);
+    border-radius: 25px;
+    text-align: center;
+    color: #0b3b2c;
+    font-size: 0.95rem;
+    border: 1px dashed #d4af37;
+}
+
+/* ===== حالات التحميل والخطأ ===== */
+.daily-question.loading,
+.daily-question.error {
+    text-align: center;
+    padding: 40px 20px;
+    min-height: 250px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.loading-spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #d4af37;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 20px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.error button {
+    margin-top: 20px;
+    padding: 12px 30px;
+    background: #d4af37;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+/* ===== Responsive للموبايل ===== */
+@media (max-width: 768px) {
+    .daily-question {
+        padding: 20px;
+    }
+
+    .options-container {
+        grid-template-columns: 1fr;
+    }
+
+    .stats-row {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+    }
+
+    .action-row {
+        flex-direction: column;
+    }
+
+    .share-btn, .history-btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .question-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .header-badge {
+        align-self: center;
+    }
+
+    .close-btn {
+        align-self: flex-end;
+    }
+
+    .time-left {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .timer {
+        width: fit-content;
+        align-self: center;
+    }
+
+    .difficulty-badge {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .option-btn {
+        flex-direction: column;
+        text-align: center;
+        min-height: 100px;
+    }
+
+    .option-text {
+        text-align: center;
+    }
+
+    .stats-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ===== Dark Mode ===== */
+body.dark-mode .daily-question {
+    background: #2c3e50;
+}
+
+body.dark-mode .question-header {
+    border-bottom-color: #d4af37;
+}
+
+body.dark-mode .question-header h3 {
+    color: #d4af37;
+}
+
+body.dark-mode .time-left {
+    background: #34495e;
+    color: #ecf0f1;
+    border-color: #d4af37;
+}
+
+body.dark-mode .question-text {
+    background: #34495e;
+}
+
+body.dark-mode .question-text p {
+    color: #ecf0f1;
+}
+
+body.dark-mode .option-btn {
+    background: #34495e;
+    border-color: #d4af37;
+}
+
+body.dark-mode .option-text {
+    color: #ecf0f1;
+}
+
+body.dark-mode .explanation-content {
+    background: rgba(212, 175, 55, 0.1);
+}
+
+body.dark-mode .explanation-text {
+    color: #ecf0f1;
+}
+
+body.dark-mode .reference {
+    color: #bdc3c7;
+    border-top-color: #d4af37;
+}
+
+body.dark-mode .stat-item {
+    background: rgba(212, 175, 55, 0.15);
+    border-color: #d4af37;
+}
+
+body.dark-mode .stat-value {
+    color: #d4af37;
+}
+
+body.dark-mode .stat-label {
+    color: #ecf0f1;
+}
+
+body.dark-mode .share-btn,
+body.dark-mode .history-btn {
+    background: rgba(212, 175, 55, 0.15);
+    color: #ecf0f1;
+}
+
+body.dark-mode .share-btn:hover,
+body.dark-mode .history-btn:hover {
+    background: #d4af37;
+    color: #2c3e50;
+}
+
+body.dark-mode .question-hint {
+    background: rgba(212, 175, 55, 0.15);
+    color: #ecf0f1;
+    border-color: #d4af37;
+}
+
+body.dark-mode .close-btn {
+    background: rgba(212, 175, 55, 0.15);
+    color: #ecf0f1;
+}
+
+body.dark-mode .close-btn:hover {
+    background: #d4af37;
+    color: #2c3e50;
+}

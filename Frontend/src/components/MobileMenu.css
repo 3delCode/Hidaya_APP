@@ -1,0 +1,910 @@
+/* ===== MobileMenu.css - النسخة النهائية المنظمة مع جميع التعديلات ===== */
+
+/* ===== زر الترس (Gear Button) ===== */
+.gear-button {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(145deg, #0b3b2c, #1a5e48);
+    color: #d4af37;
+    font-size: 28px;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3), 
+                inset 0 2px 5px rgba(255, 255, 255, 0.2),
+                inset 0 -2px 5px rgba(0, 0, 0, 0.2);
+    z-index: 10000;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: gearAppear 0.5s ease-out;
+}
+
+.gear-button:hover {
+    transform: scale(1.15) rotate(180deg);
+    background: linear-gradient(145deg, #1a5e48, #0b3b2c);
+    color: #fff;
+    box-shadow: 0 15px 30px rgba(212, 175, 55, 0.5), 
+                inset 0 2px 5px rgba(255, 255, 255, 0.3),
+                inset 0 -2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.gear-button.public-page {
+    background: linear-gradient(135deg, #d4af37, #b8860b) !important;
+    box-shadow: 0 2px 10px rgba(212, 175, 55, 0.3) !important;
+}
+
+.gear-button.public-page:hover {
+    transform: scale(1.1) rotate(90deg) !important;
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.5) !important;
+}
+
+@keyframes gearAppear {
+    0% { opacity: 0; transform: scale(0) rotate(-180deg); }
+    70% { transform: scale(1.1) rotate(10deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+/* ===== Overlay ===== */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0);
+    z-index: 9995;
+    pointer-events: none;
+    transition: background 0.4s ease, backdrop-filter 0.4s ease;
+}
+
+.overlay.active {
+    background: rgba(0, 0, 0, 0.6);
+    pointer-events: auto;
+    backdrop-filter: blur(8px);
+}
+
+/* ===== Sidebar الأساسي ===== */
+.sidebar {
+    position: fixed;
+    top: 0;
+    right: -380px;
+    width: 340px;
+    height: 100%;
+    background: linear-gradient(145deg, #ffffff, #f8f9fa);
+    padding: 30px 25px;
+    box-shadow: -10px 0 40px rgba(0, 0, 0, 0.2),
+                inset 1px 0 0 rgba(255, 255, 255, 0.8);
+    transition: right 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    border-left: 4px solid #d4af37;
+    overflow-y: auto;
+}
+
+.sidebar.open {
+    right: 0;
+    box-shadow: -20px 0 50px rgba(0, 0, 0, 0.3),
+                inset 1px 0 0 rgba(255, 255, 255, 0.9);
+}
+
+/* ===== رأس الـ Sidebar ===== */
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid;
+    border-image: linear-gradient(90deg, #d4af37, #0b3b2c, #d4af37) 1;
+    background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+    padding: 0 5px 20px 5px;
+}
+
+.sidebar-header h3 {
+    color: #0b3b2c;
+    font-size: 1.8rem;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 700;
+}
+
+.logo-icon {
+    font-size: 2rem;
+    background: linear-gradient(145deg, #d4af37, #b8860b);
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    box-shadow: 0 5px 10px rgba(212, 175, 55, 0.3);
+}
+
+.close-button {
+    background: linear-gradient(145deg, #f0f0f0, #e0e0e0);
+    border: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    color: #0b3b2c;
+    font-size: 22px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1),
+                inset 0 2px 5px rgba(255, 255, 255, 0.5);
+    transition: all 0.3s;
+}
+
+.close-button:hover {
+    background: linear-gradient(145deg, #d4af37, #b8860b);
+    color: white;
+    transform: rotate(180deg) scale(1.1);
+    box-shadow: 0 8px 15px rgba(212, 175, 55, 0.4);
+}
+
+/* ===== معلومات المستخدم ===== */
+.user-info {
+    padding: 20px 25px;
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(11, 59, 44, 0.1));
+    border-bottom: 2px solid #d4af37;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.user-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid #d4af37;
+    background: #f0f0f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.user-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.avatar-emoji {
+    font-size: 2rem;
+    color: #0b3b2c;
+}
+
+.user-details {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.user-name {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #0b3b2c;
+    margin-bottom: 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+}
+
+.user-email {
+    font-size: 0.85rem;
+    color: #000000;
+    margin-bottom: 5px;
+    direction: ltr;
+    text-align: right;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+    padding: 3px 0;
+    background: rgba(212, 175, 55, 0.05);
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.user-email:hover {
+    white-space: normal;
+    overflow: visible;
+    background: rgba(212, 175, 55, 0.15);
+    padding: 5px 8px;
+    margin: -2px -8px;
+    z-index: 10;
+    position: relative;
+    word-break: break-all;
+}
+
+.admin-badge {
+    background: #d4af37;
+    color: #0b3b2c;
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    display: inline-block;
+}
+
+/* ===== قسم السؤال اليومي ===== */
+.daily-question-section {
+    margin: 10px 0 30px;
+}
+
+.daily-question-btn {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, #d4af37, #b8860b);
+    border: none;
+    border-radius: 18px;
+    color: #0b3b2c;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.3s;
+    box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3),
+                inset 0 2px 5px rgba(255, 255, 255, 0.5),
+                inset 0 -2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.daily-question-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(212, 175, 55, 0.5);
+    background: linear-gradient(135deg, #f1c40f, #d4af37);
+}
+
+.daily-question-btn.active {
+    background: linear-gradient(135deg, #0b3b2c, #1a5e48);
+    color: #d4af37;
+}
+
+.btn-icon {
+    background: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    color: #0b3b2c;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+.btn-text {
+    flex: 1;
+    text-align: right;
+    font-size: 1.1rem;
+}
+
+.btn-badge {
+    background: linear-gradient(135deg, #e74c3c, #c0392b);
+    color: white;
+    padding: 5px 12px;
+    border-radius: 30px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    box-shadow: 0 3px 8px rgba(231, 76, 60, 0.3);
+}
+
+/* ===== روابط الميزات ===== */
+.menu-links {
+    flex: 1;
+    width: 100%;
+    padding: 0;
+    margin: 20px 0;
+}
+
+.menu-links h4 {
+    width: 100%;
+    padding: 15px 25px 10px 25px;
+    margin: 0;
+    box-sizing: border-box;
+    text-align: right;
+    color: #0b3b2c;
+    font-size: 1.2rem;
+    border-right: 4px solid #d4af37;
+    font-weight: 600;
+}
+
+/* ===== أزرار الميزات ===== */
+.feature-btn {
+    width: calc(100% - 30px);
+    margin: 5px 15px;
+    padding: 15px 20px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #ffffff, #f0f0f0);
+    color: #0b3b2c;
+    border: none;
+    transition: all 0.3s ease;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.feature-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.feature-btn:hover::before {
+    left: 100%;
+}
+
+.feature-btn:hover {
+    background: linear-gradient(145deg, #f8f9fa, #e0e0e0);
+    transform: translateX(-5px);
+    color: #d4af37;
+    box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3);
+}
+
+.feature-btn .emoji {
+    font-size: 1.5rem;
+    min-width: 40px;
+    text-align: center;
+}
+
+/* ===== قسم الإعدادات ===== */
+.settings-section {
+    width: 100%;
+    padding: 15px 0;
+    margin-top: auto;
+    border-top: 2px solid rgba(212, 175, 55, 0.3);
+}
+
+.settings-section h4 {
+    width: 100%;
+    padding: 10px 25px;
+    margin: 0;
+    box-sizing: border-box;
+    text-align: right;
+    color: #0b3b2c;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+/* ===== أزرار الإعدادات ===== */
+.setting-btn {
+    width: calc(100% - 30px);
+    margin: 5px 15px;
+    padding: 15px 20px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #ffffff, #f0f0f0);
+    color: #0b3b2c;
+    border: none;
+    transition: all 0.3s ease;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.setting-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+    transition: right 0.5s;
+}
+
+.setting-btn:hover::before {
+    right: 100%;
+}
+
+.setting-btn:hover {
+    background: linear-gradient(145deg, #f8f9fa, #e0e0e0);
+    transform: translateX(-5px);
+    color: #d4af37;
+}
+
+.setting-btn span {
+    font-size: 1.5rem;
+    min-width: 40px;
+    text-align: center;
+}
+
+/* ===== زر تسجيل الخروج ===== */
+.setting-btn.logout-btn {
+    background: rgba(220, 53, 69, 0.1);
+    color: #dc3545;
+    border: 2px solid #dc3545;
+    margin-top: 10px;
+}
+
+.setting-btn.logout-btn:hover {
+    background: #dc3545;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(220, 53, 69, 0.3);
+}
+
+/* ===== أزرار تسجيل الدخول ===== */
+.login-btn {
+    background: linear-gradient(135deg, #27ae60, #219a52) !important;
+    color: white !important;
+    border: none !important;
+}
+
+.signup-btn {
+    background: linear-gradient(135deg, #3498db, #2980b9) !important;
+    color: white !important;
+    border: none !important;
+}
+
+/* ===== تذييل أنيق ومنظم ===== */
+.sidebar-footer {
+    width: 100%;
+    padding: 20px 15px;
+    margin-top: 20px;
+    box-sizing: border-box;
+    text-align: center;
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.05), rgba(11, 59, 44, 0.05));
+    border-top: 2px solid;
+    border-image: linear-gradient(90deg, transparent, #d4af37, transparent) 1;
+    color: #0b3b2c;
+    font-family: 'Cairo', sans-serif;
+}
+
+/* النص الرئيسي */
+.sidebar-footer p {
+    margin: 5px 0;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #0b3b2c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+/* رسالة رمضان */
+.ramadan-message {
+    color: #d4af37 !important;
+    font-size: 1rem !important;
+    font-weight: 700 !important;
+    background: rgba(212, 175, 55, 0.1);
+    padding: 6px 12px;
+    border-radius: 30px;
+    display: inline-flex !important;
+    align-items: center;
+    gap: 8px;
+    margin: 8px auto !important;
+    width: fit-content;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    box-shadow: 0 2px 8px rgba(212, 175, 55, 0.2);
+}
+
+.ramadan-message::before {
+    content: "🌙";
+    font-size: 1.1rem;
+}
+
+.ramadan-message::after {
+    content: "✨";
+    font-size: 1.1rem;
+}
+
+/* الإصدار */
+.version {
+    font-size: 0.75rem !important;
+    color: #6c757d !important;
+    background: rgba(108, 117, 125, 0.1);
+    padding: 4px 10px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-top: 8px !important;
+    border: 1px solid rgba(108, 117, 125, 0.2);
+}
+
+/* أيقونات */
+.sidebar-footer p span.icon {
+    font-size: 1rem;
+    opacity: 0.8;
+}
+
+/* خط فاصل مزخرف */
+.sidebar-footer::before {
+    content: "";
+    display: block;
+    width: 50px;
+    height: 2px;
+    background: #d4af37;
+    margin: 10px auto;
+    border-radius: 2px;
+    opacity: 0.5;
+}
+
+/* ===== Scrollbar ===== */
+.sidebar::-webkit-scrollbar {
+    width: 8px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+    background: linear-gradient(90deg, #f0f0f0, #e0e0e0);
+    border-radius: 10px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #d4af37, #b8860b);
+    border-radius: 10px;
+}
+
+/* ===== نافذة سؤال اليوم المنبثقة ===== */
+.daily-question-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    position: relative;
+    z-index: 2001;
+    max-width: 500px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    background: white;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    animation: slideUp 0.3s ease;
+}
+
+.modal-close {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #dc3545;
+    color: white;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    z-index: 2002;
+}
+
+.modal-close:hover {
+    background: #c82333;
+    transform: scale(1.1);
+}
+
+/* ===== أنيميشن ===== */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== ✅ إصلاح ظهور زر تسجيل الخروج (تأكيد) ===== */
+.setting-btn.logout-btn {
+    display: flex !important;
+    background: rgba(220, 53, 69, 0.1) !important;
+    color: #dc3545 !important;
+    border: 2px solid #dc3545 !important;
+    margin-top: 10px !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    z-index: 10001 !important;
+    position: relative !important;
+    pointer-events: auto !important;
+}
+
+.setting-btn.logout-btn:hover {
+    background: #dc3545 !important;
+    color: white !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 5px 15px rgba(220, 53, 69, 0.3) !important;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 300px;
+        padding: 25px 20px;
+    }
+
+    .gear-button {
+        width: 55px;
+        height: 55px;
+        font-size: 26px;
+        bottom: 20px;
+        right: 20px;
+    }
+
+    .sidebar-header h3 {
+        font-size: 1.6rem;
+    }
+
+    .user-info {
+        padding: 15px 20px;
+    }
+
+    .user-avatar {
+        width: 50px;
+        height: 50px;
+    }
+
+    .user-name {
+        font-size: 1rem;
+    }
+
+    .user-email {
+        font-size: 0.75rem;
+    }
+
+    .feature-btn,
+    .setting-btn,
+    .setting-btn.logout-btn {
+        width: calc(100% - 20px) !important;
+        margin: 5px 10px !important;
+        padding: 12px 18px !important;
+        font-size: 1rem !important;
+    }
+
+    .feature-btn .emoji,
+    .setting-btn span {
+        font-size: 1.3rem;
+        min-width: 35px;
+    }
+
+    .menu-links h4,
+    .settings-section h4 {
+        padding: 12px 20px;
+    }
+
+    .btn-badge {
+        display: none;
+    }
+    
+    /* تذييل للتابلت */
+    .sidebar-footer {
+        padding: 15px 10px;
+    }
+    
+    .ramadan-message {
+        font-size: 0.9rem !important;
+        padding: 4px 10px;
+    }
+    
+    .version {
+        font-size: 0.7rem !important;
+        padding: 3px 8px;
+    }
+}
+
+@media (max-width: 480px) {
+    .sidebar {
+        width: 280px;
+        padding: 20px 15px;
+    }
+
+    .gear-button {
+        width: 50px;
+        height: 50px;
+        font-size: 24px;
+        bottom: 15px;
+        right: 15px;
+    }
+
+    .user-info {
+        padding: 12px 15px;
+    }
+
+    .user-avatar {
+        width: 45px;
+        height: 45px;
+    }
+
+    .user-name {
+        font-size: 0.95rem;
+    }
+
+    .user-email {
+        font-size: 0.7rem;
+    }
+
+    .feature-btn,
+    .setting-btn,
+    .setting-btn.logout-btn {
+        width: calc(100% - 16px) !important;
+        margin: 4px 8px !important;
+        padding: 10px 15px !important;
+        font-size: 0.95rem !important;
+    }
+
+    .feature-btn .emoji,
+    .setting-btn span {
+        font-size: 1.2rem;
+        min-width: 30px;
+    }
+
+    .btn-badge {
+        display: none;
+    }
+    
+    /* تذييل للموبايل الصغير */
+    .sidebar-footer {
+        padding: 12px 8px;
+    }
+    
+    .sidebar-footer p {
+        font-size: 0.8rem;
+    }
+    
+    .ramadan-message {
+        font-size: 0.85rem !important;
+    }
+}
+
+/* ===== Dark Mode ===== */
+html.dark-mode .sidebar {
+    background: linear-gradient(145deg, #2c3e50, #1a2634);
+}
+
+html.dark-mode .sidebar-header h3 {
+    color: #d4af37;
+}
+
+html.dark-mode .close-button {
+    background: linear-gradient(145deg, #34495e, #2c3e50);
+    color: #ecf0f1;
+}
+
+html.dark-mode .user-info {
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), rgba(26, 42, 36, 0.3));
+}
+
+html.dark-mode .user-name {
+    color: #d4af37;
+}
+
+html.dark-mode .user-email {
+    color: #ffffff;
+    background: rgba(212, 175, 55, 0.1);
+}
+
+html.dark-mode .user-email:hover {
+    background: rgba(212, 175, 55, 0.2);
+}
+
+html.dark-mode .menu-links h4,
+html.dark-mode .settings-section h4 {
+    color: #d4af37;
+}
+
+html.dark-mode .feature-btn,
+html.dark-mode .setting-btn {
+    background: linear-gradient(145deg, #34495e, #2c3e50);
+    color: #ffffff;
+}
+
+html.dark-mode .feature-btn:hover,
+html.dark-mode .setting-btn:hover {
+    background: linear-gradient(145deg, #3d566e, #34495e);
+    color: #d4af37;
+}
+
+html.dark-mode .setting-btn.logout-btn {
+    background: rgba(220, 53, 69, 0.2) !important;
+    color: #ff6b6b !important;
+    border-color: #ff6b6b !important;
+}
+
+html.dark-mode .setting-btn.logout-btn:hover {
+    background: #dc3545 !important;
+    color: white !important;
+}
+
+/* ===== الوضع الليلي للتذييل ===== */
+html.dark-mode .sidebar-footer {
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(26, 42, 36, 0.2));
+    color: #ecf0f1;
+}
+
+html.dark-mode .sidebar-footer p {
+    color: #ecf0f1;
+}
+
+html.dark-mode .ramadan-message {
+    background: rgba(212, 175, 55, 0.15);
+    color: #d4af37 !important;
+    border-color: rgba(212, 175, 55, 0.4);
+    box-shadow: 0 2px 8px rgba(212, 175, 55, 0.3);
+}
+
+html.dark-mode .version {
+    color: #95a5a6 !important;
+    background: rgba(149, 165, 166, 0.1);
+    border-color: rgba(149, 165, 166, 0.2);
+}
+
+html.dark-mode .modal-content {
+    background: #2c3e50;
+    color: #ecf0f1;
+}

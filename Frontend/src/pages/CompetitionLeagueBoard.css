@@ -1,0 +1,872 @@
+/* src/components/competitions/CompetitionLeagueBoard.css */
+
+/* =====================================
+   🎨 استيراد الخطوط
+   ===================================== */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap');
+
+/* =====================================
+   🎨 إعادة تعيين الأنماط
+   ===================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* =====================================
+   🎨 المتغيرات الأساسية - الوضع النهاري
+   ===================================== */
+:root {
+  --primary-dark: #1a3b32;
+  --primary-main: #2a5e4a;
+  --primary-light: #3a7e62;
+  --gold-primary: #d4af37;
+  --gold-light: #e6c45e;
+  --gold-soft: #f5e7c8;
+  --text-dark: #2d3748;
+  --text-light: #4a5568;
+  --text-muted: #718096;
+  --bg-main: #f8fafc;
+  --bg-card: #ffffff;
+  --bg-soft: #f1f5f9;
+  --bg-header: linear-gradient(135deg, #1a3b32 0%, #2a5e4a 100%);
+  --border-color: #e2e8f0;
+  --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.07);
+  --shadow-lg: 0 10px 15px rgba(0,0,0,0.1);
+  --shadow-gold: 0 4px 12px rgba(212, 175, 55, 0.2);
+  --transition: all 0.3s ease;
+}
+
+/* =====================================
+   🌙 المتغيرات - الوضع الليلي
+   ===================================== */
+.dark-mode {
+  --primary-dark: #0a1f1a;
+  --primary-main: #1a3b32;
+  --primary-light: #2a5e4a;
+  --gold-primary: #e6c45e;
+  --gold-light: #f5d87b;
+  --gold-soft: #3a2e1a;
+  --text-dark: #e2e8f0;
+  --text-light: #cbd5e0;
+  --text-muted: #a0aec0;
+  --bg-main: #0f172a;
+  --bg-card: #1e293b;
+  --bg-soft: #334155;
+  --bg-header: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  --border-color: #334155;
+  --shadow-sm: 0 2px 4px rgba(0,0,0,0.3);
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.4);
+  --shadow-lg: 0 10px 15px rgba(0,0,0,0.5);
+  --shadow-gold: 0 4px 12px rgba(230, 196, 94, 0.15);
+}
+
+/* =====================================
+   📱 الصفحة الرئيسية
+   ===================================== */
+.league-board-container {
+  min-height: 100vh;
+  background: var(--bg-main);
+  padding: 24px;
+  direction: rtl;
+  font-family: 'Cairo', sans-serif;
+  transition: var(--transition);
+}
+
+/* =====================================
+   🎯 الهيدر
+   ===================================== */
+.league-header {
+  background: var(--bg-header);
+  color: white;
+  padding: 20px 24px;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  box-shadow: var(--shadow-md);
+  border-bottom: 3px solid var(--gold-primary);
+  transition: var(--transition);
+}
+
+.league-header h1 {
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--gold-primary), var(--gold-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+.back-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid var(--gold-primary);
+  color: white;
+  padding: 8px 20px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  backdrop-filter: blur(5px);
+}
+
+.back-btn:hover {
+  background: var(--gold-primary);
+  color: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-gold);
+}
+
+.competition-selector {
+  min-width: 250px;
+}
+
+.competition-select {
+  width: 100%;
+  padding: 10px 16px;
+  border: 2px solid var(--gold-primary);
+  border-radius: 30px;
+  background: var(--bg-card);
+  color: var(--text-dark);
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+  font-family: 'Cairo', sans-serif;
+}
+
+.competition-select:hover {
+  border-color: var(--gold-light);
+  box-shadow: var(--shadow-gold);
+  transform: translateY(-2px);
+}
+
+.competition-select:focus {
+  outline: none;
+  border-color: var(--gold-primary);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+}
+
+/* =====================================
+   📊 محتوى الصفحة
+   ===================================== */
+.league-content {
+  background: var(--bg-card);
+  border-radius: 0 0 20px 20px;
+  padding: 24px;
+  box-shadow: var(--shadow-lg);
+  transition: var(--transition);
+}
+
+.league-content h2 {
+  margin: 0 0 20px 0;
+  color: var(--text-dark);
+  font-size: 1.4rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--gold-soft);
+}
+
+.league-content h2::after {
+  content: '';
+  flex: 1;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold-primary), transparent);
+}
+
+/* =====================================
+   🏆 لوحة المتصدرين
+   ===================================== */
+.leaderboard-table {
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  margin-bottom: 20px;
+  background: var(--bg-card);
+}
+
+.leaderboard-header {
+  display: grid;
+  grid-template-columns: 80px 2fr 1fr 1fr 1fr 1.2fr;
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary-main));
+  color: white;
+  padding: 14px 16px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-align: center;
+  border-bottom: 2px solid var(--gold-primary);
+}
+
+.leaderboard-header span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0 4px;
+}
+
+.leaderboard-row {
+  display: grid;
+  grid-template-columns: 80px 2fr 1fr 1fr 1fr 1.2fr;
+  padding: 12px 16px;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border-color);
+  transition: var(--transition);
+  cursor: pointer;
+  text-align: center;
+  align-items: center;
+  color: var(--text-dark);
+}
+
+.leaderboard-row:hover {
+  background: var(--gold-soft);
+  transform: translateX(-5px);
+  box-shadow: var(--shadow-md);
+}
+
+.leaderboard-row:last-child {
+  border-bottom: none;
+}
+
+/* الترتيب */
+.rank {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--gold-primary);
+}
+
+/* معلومات اللاعب */
+.player-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: right;
+}
+
+.player-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--gold-primary);
+  flex-shrink: 0;
+}
+
+.player-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatar-placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, var(--primary-light), var(--primary-main));
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.player-name {
+  font-weight: 600;
+  color: var(--text-dark);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 150px;
+}
+
+/* النقاط والنتائج */
+.score, .best-score, .total-score {
+  font-weight: 700;
+  color: var(--gold-primary);
+  font-size: 1.1rem;
+}
+
+.best-score {
+  color: var(--gold-light);
+}
+
+/* التاريخ */
+.last-active {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  direction: ltr;
+  font-family: 'Courier New', monospace;
+}
+
+/* =====================================
+   📱 لوحة المسابقة المحددة
+   ===================================== */
+.competition-league .leaderboard-header {
+  grid-template-columns: 80px 2fr 1fr 1fr 1fr;
+}
+
+.competition-league .leaderboard-row {
+  grid-template-columns: 80px 2fr 1fr 1fr 1fr;
+}
+
+/* الدقة */
+.accuracy {
+  font-weight: 600;
+  color: var(--gold-primary);
+}
+
+.accuracy::after {
+  content: '%';
+  margin-right: 2px;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+/* الوقت */
+.time {
+  font-family: 'Courier New', monospace;
+  direction: ltr;
+  color: var(--text-light);
+  font-weight: 500;
+}
+
+/* =====================================
+   ⏳ حالات التحميل والخطأ
+   ===================================== */
+.league-loading,
+.league-error {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-main);
+  padding: 20px;
+  text-align: center;
+  transition: var(--transition);
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid var(--border-color);
+  border-top: 4px solid var(--gold-primary);
+  border-right: 4px solid var(--primary-main);
+  border-radius: 50%;
+  animation: spin 1s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
+  margin-bottom: 20px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.league-error p {
+  color: var(--text-dark);
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.league-error button {
+  background: linear-gradient(135deg, var(--primary-main), var(--primary-dark));
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 30px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  border: 2px solid transparent;
+}
+
+.league-error button:hover {
+  background: transparent;
+  color: var(--gold-primary);
+  border-color: var(--gold-primary);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-gold);
+}
+
+/* =====================================
+   📱 حالة عدم وجود بيانات
+   ===================================== */
+.no-data {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 60px 20px;
+  background: var(--bg-soft);
+  border-radius: 12px;
+  font-size: 1.1rem;
+  border: 2px dashed var(--border-color);
+  transition: var(--transition);
+}
+
+/* =====================================
+   📱 استعلامات الوسائط
+   ===================================== */
+@media (max-width: 1024px) {
+  .leaderboard-header {
+    grid-template-columns: 60px 2fr 1fr 1fr 1fr 1fr;
+    font-size: 0.8rem;
+  }
+  
+  .leaderboard-row {
+    grid-template-columns: 60px 2fr 1fr 1fr 1fr 1fr;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .league-board-container {
+    padding: 12px;
+  }
+
+  .league-header {
+    flex-direction: column;
+    text-align: center;
+    padding: 16px;
+  }
+
+  .league-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .back-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .competition-selector {
+    width: 100%;
+  }
+
+  .league-content {
+    padding: 16px;
+  }
+
+  .league-content h2 {
+    font-size: 1.2rem;
+  }
+
+  /* تحويل الجدول إلى عرض عمودي على الموبايل */
+  .leaderboard-header {
+    display: none;
+  }
+
+  .leaderboard-row {
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    gap: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    background: var(--bg-card);
+  }
+
+  .leaderboard-row:hover {
+    transform: translateY(-3px);
+  }
+
+  .rank {
+    font-size: 1.2rem;
+    color: var(--gold-primary);
+    text-align: center;
+  }
+
+  .player-info {
+    justify-content: center;
+  }
+
+  .player-name {
+    max-width: 200px;
+  }
+
+  /* إضافة labels للعناصر في الموبايل */
+  .leaderboard-row span:not(.player-info) {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    background: var(--bg-soft);
+    border-radius: 8px;
+    width: 100%;
+  }
+
+  .leaderboard-row span::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: var(--text-light);
+    margin-left: 8px;
+    font-size: 0.85rem;
+  }
+
+  /* تحديث الجدول الخاص بالمسابقة المحددة */
+  .competition-league .leaderboard-row {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .league-header h1 {
+    font-size: 1.3rem;
+  }
+
+  .league-content h2 {
+    font-size: 1.1rem;
+  }
+
+  .player-avatar {
+    width: 35px;
+    height: 35px;
+  }
+
+  .player-name {
+    font-size: 0.9rem;
+    max-width: 150px;
+  }
+
+  .score, .best-score, .total-score {
+    font-size: 1rem;
+  }
+
+  .last-active {
+    font-size: 0.75rem;
+  }
+
+  .no-data {
+    padding: 40px 15px;
+    font-size: 1rem;
+  }
+}
+
+/* =====================================
+   ✨ تأثيرات إضافية
+   ===================================== */
+/* تخصيص شريط التمرير */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-soft);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, var(--primary-main), var(--primary-dark));
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold-primary);
+}
+
+/* تنسيق الروابط */
+a {
+  color: var(--primary-main);
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+a:hover {
+  color: var(--gold-primary);
+}
+
+/* تنسيق الجدول */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  background: var(--primary-dark);
+  color: white;
+  padding: 12px;
+  font-weight: 600;
+}
+
+td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-dark);
+}
+
+tr:hover td {
+  background: var(--gold-soft);
+}
+
+/* =====================================
+   🎯 الميداليات
+   ===================================== */
+.rank-1 {
+  color: #ffd700;
+  font-weight: 700;
+}
+
+.rank-2 {
+  color: #c0c0c0;
+  font-weight: 700;
+}
+
+.rank-3 {
+  color: #cd7f32;
+  font-weight: 700;
+}
+/* =====================================
+   🎨 تحسين شكل أزرار الاختيار (عالمي / أصدقاء)
+   ===================================== */
+
+.view-selector {
+  display: flex;
+  gap: 15px;
+  margin: 20px 0;
+  justify-content: center;
+  position: relative;
+  background: #ffffff;
+  padding: 8px;
+  border-radius: 50px;
+  max-width: 400px;
+  margin-left: auto;
+  margin-right: auto;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e0e0e0;
+  z-index: 10;
+}
+
+.dark-mode .view-selector {
+  background: #2d2d2d;
+  border-color: #404040;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.view-btn {
+  flex: 1;
+  padding: 14px 25px;
+  border: none;
+  background: transparent;
+  border-radius: 40px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  color: #666;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  line-height: 1.2;
+  white-space: nowrap;
+  min-width: 120px;
+}
+
+.dark-mode .view-btn {
+  color: #ccc;
+}
+
+.view-btn .icon {
+  font-size: 20px;
+  display: inline-block;
+  filter: drop-shadow(0 2px 2px rgba(0,0,0,0.1));
+}
+
+.view-btn span:not(.icon) {
+  font-size: 16px;
+  font-weight: 600;
+  display: inline-block;
+}
+
+/* الزر النشط */
+.view-btn.active {
+  background: linear-gradient(135deg, #4a90e2, #357abd);
+  color: white;
+  box-shadow: 0 4px 12px rgba(74, 144, 226, 0.4);
+  font-weight: 700;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+
+.dark-mode .view-btn.active {
+  background: linear-gradient(135deg, #5a9cff, #4a8be6);
+  color: white;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+
+.view-btn.active .icon {
+  filter: drop-shadow(0 2px 4px rgba(255,255,255,0.5));
+}
+
+/* تأثير التحويم */
+.view-btn:not(.active):hover {
+  background: rgba(74, 144, 226, 0.1);
+  color: #4a90e2;
+  transform: translateY(-2px);
+}
+
+.dark-mode .view-btn:not(.active):hover {
+  background: rgba(90, 156, 255, 0.15);
+  color: #5a9cff;
+}
+
+/* =====================================
+   📱 تحسين للشاشات الصغيرة
+   ===================================== */
+@media (max-width: 768px) {
+  .view-selector {
+    flex-direction: column;
+    border-radius: 30px;
+    padding: 12px;
+    gap: 10px;
+    max-width: 280px;
+  }
+  
+  .view-btn {
+    padding: 12px 20px;
+    font-size: 15px;
+    min-width: 100%;
+    white-space: normal;
+  }
+  
+  .view-btn .icon {
+    font-size: 18px;
+  }
+  
+  .view-btn span:not(.icon) {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .view-selector {
+    max-width: 250px;
+    padding: 10px;
+  }
+  
+  .view-btn {
+    padding: 10px 15px;
+  }
+  
+  .view-btn .icon {
+    font-size: 16px;
+  }
+  
+  .view-btn span:not(.icon) {
+    font-size: 13px;
+  }
+}
+
+/* =====================================
+   🎯 تحسين ظهور النص في الأزرار
+   ===================================== */
+
+/* ضمان ظهور النص */
+.view-btn span {
+  opacity: 1;
+  visibility: visible;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* منع اختفاء النص */
+.view-btn:focus {
+  outline: none;
+}
+
+.view-btn:focus-visible {
+  outline: 2px solid #4a90e2;
+  outline-offset: 2px;
+}
+
+/* تحسين التباين */
+.view-btn:not(.active) {
+  background-color: #f8f9fa;
+  border: 1px solid #e0e0e0;
+}
+
+.dark-mode .view-btn:not(.active) {
+  background-color: #3d3d3d;
+  border-color: #505050;
+}
+
+/* =====================================
+   ✨ تأثيرات إضافية
+   ===================================== */
+
+/* تأثير نبض خفيف للزر النشط */
+@keyframes gentlePulse {
+  0% {
+    box-shadow: 0 4px 12px rgba(74, 144, 226, 0.4);
+  }
+  50% {
+    box-shadow: 0 6px 16px rgba(74, 144, 226, 0.6);
+  }
+  100% {
+    box-shadow: 0 4px 12px rgba(74, 144, 226, 0.4);
+  }
+}
+
+.view-btn.active {
+  animation: gentlePulse 2s infinite ease-in-out;
+}
+
+/* تأثير حركة الأيقونة */
+.view-btn:hover .icon {
+  transform: scale(1.1);
+  transition: transform 0.2s ease;
+}
+
+.view-btn.active .icon {
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+/* =====================================
+   🖥️ تحسينات إضافية للوضع العادي
+   ===================================== */
+
+/* خلفية شفافة مع ظهور النص */
+.view-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: inherit;
+  border-radius: inherit;
+  z-index: -1;
+}
+
+/* ضمان ظهور النص فوق كل شيء */
+.view-btn span,
+.view-btn .icon {
+  position: relative;
+  z-index: 2;
+}

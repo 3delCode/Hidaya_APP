@@ -1,0 +1,356 @@
+/* src/components/posts/CreatePost.css */
+
+.create-post-card {
+  background: var(--light-card, #ffffff);
+  border-radius: 15px;
+  padding: 20px;
+  margin-bottom: 25px;
+  box-shadow: var(--light-shadow, 0 2px 8px rgba(0, 0, 0, 0.05));
+  border: 1px solid var(--light-border, #e0e0e0);
+  transition: all 0.3s ease;
+  font-family: 'Cairo', sans-serif;
+}
+
+.create-post-header h3 {
+  margin: 0 0 15px 0;
+  color: #000000; /* أسود ثابت */
+  font-size: 1.2rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Cairo', sans-serif;
+}
+
+.post-input-area textarea {
+  width: 100%;
+  padding: 15px;
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 1rem;
+  resize: none;
+  transition: all 0.3s;
+  background: #ffffff;
+  color: #000000; /* أسود */
+  line-height: 1.6;
+}
+
+.post-input-area textarea:focus {
+  outline: none;
+  border-color: #d4af37;
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+}
+
+.post-input-area textarea::placeholder {
+  color: #666666;
+  font-size: 0.95rem;
+}
+
+.media-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 15px;
+  background: #f8f9fa;
+  border: 2px dashed #d4af37;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s;
+  color: #000000; /* أسود */
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.publish-btn {
+  padding: 10px 30px;
+  background: linear-gradient(135deg, #0b3b2c, #1a5e48);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 1rem;
+  font-family: 'Cairo', sans-serif;
+}
+
+/* ===== Dark Mode - رمادي فاتح ===== */
+html.dark-mode .create-post-header h3 {
+  color: #e0e0e0; /* رمادي فاتح */
+}
+
+html.dark-mode .post-input-area textarea {
+  background: #2d2d3f;
+  border-color: #4a4a5e;
+  color: #e0e0e0; /* رمادي فاتح */
+}
+
+html.dark-mode .post-input-area textarea::placeholder {
+  color: #a0a0a0; /* رمادي متوسط */
+}
+
+html.dark-mode .media-btn {
+  background: #2d2d3f;
+  border-color: #e9b741;
+  color: #e0e0e0; /* رمادي فاتح */
+}
+
+html.dark-mode .media-btn:hover {
+  background: #3d3d4f;
+}
+
+html.dark-mode .publish-btn {
+  background: linear-gradient(135deg, #e9b741, #b8860b);
+  color: #1e1e2e;
+}
+/* في CreatePost.css - أضف هذا */
+
+.media-preview.portrait {
+  aspect-ratio: 9 / 16;
+  max-height: 400px;
+}
+
+.media-preview.landscape {
+  aspect-ratio: 16 / 9;
+  max-height: 300px;
+}
+
+.orientation-badge {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  z-index: 10;
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+/* src/components/posts/CreatePost.css */
+
+/* ✅ معاينة الوسائط - نفس التنسيق للصورة والفيديو */
+.media-preview {
+  position: relative;
+  width: 100%;
+  margin: 15px 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f5f5f5;
+  
+  /* ✅ حجم ثابت ومناسب */
+  min-height: 200px;
+  max-height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ✅ للصور والفيديو - يتناسب مع الحاوية */
+.media-preview img,
+.media-preview video {
+  max-width: 100%;
+  max-height: 400px;
+  object-fit: contain; /* يحافظ على الأبعاد */
+  border-radius: 12px;
+  display: block;
+}
+
+/* ✅ للفيديوهات العمودية */
+.media-preview.portrait img,
+.media-preview.portrait video {
+  max-height: 500px;
+}
+
+/* ✅ زر الحذف - يفضل في نفس المكان */
+.remove-media {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(220, 53, 69, 0.9);
+  color: white;
+  border: none;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 20;
+  transition: all 0.3s ease;
+  border: 2px solid white;
+}
+
+.remove-media:hover {
+  background: #dc3545;
+  transform: scale(1.1);
+}
+
+/* ✅ باقي التنسيقات زي ما هي */
+.upload-progress {
+  height: 30px;
+  background: #e0e0e0;
+  border-radius: 15px;
+  margin: 15px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background: #d4af37;
+  transition: width 0.3s ease;
+  border-radius: 15px;
+}
+
+.progress-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #333;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.dark .upload-progress {
+  background: #3a4a5a;
+}
+
+.dark .progress-text {
+  color: white;
+}
+
+.orientation-badge {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  z-index: 10;
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+/* src/pages/Home.css */
+
+.home-page {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* ✅ زر إنشاء منشور - نفس شكل الـ PostCard */
+.create-post-button {
+  width: 100%;
+  padding: 20px;
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, #ffffff, #f8f9fa);
+  border: 2px dashed #d4af37;
+  border-radius: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #2c3e50;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.create-post-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, #d4af37 0%, #f5d742 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 1;
+}
+
+.create-post-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3);
+  border-color: #b8960f;
+}
+
+.create-post-button:hover::before {
+  opacity: 0.05;
+}
+
+.create-post-button:active {
+  transform: translateY(0);
+}
+
+/* ✅ الوضع الليلي */
+.dark .create-post-button {
+  background: linear-gradient(135deg, #2c3e50, #1a2632);
+  border-color: #d4af37;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.dark .create-post-button:hover {
+  box-shadow: 0 8px 20px rgba(212, 175, 55, 0.2);
+}
+
+/* ✅ أيقونة "+" بشكل أجمل */
+.create-post-button .icon {
+  font-size: 24px;
+  background: #d4af37;
+  color: white;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.create-post-button:hover .icon {
+  transform: rotate(90deg);
+  background: #b8960f;
+}
+
+/* ✅ نص الزر */
+.create-post-button .text {
+  background: linear-gradient(135deg, #d4af37, #b8960f);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: bold;
+}
+
+.dark .create-post-button .text {
+  background: linear-gradient(135deg, #d4af37, #f5d742);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ✅ للشاشات الصغيرة */
+@media (max-width: 768px) {
+  .create-post-button {
+    padding: 15px;
+    font-size: 16px;
+  }
+  
+  .create-post-button .icon {
+    width: 35px;
+    height: 35px;
+    font-size: 20px;
+  }
+}

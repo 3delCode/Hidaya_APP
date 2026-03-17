@@ -1,0 +1,1242 @@
+/* ===== Friends.css - مع خلفية متناسقة مع البرنامج ===== */
+
+/* ===== الصفحة الرئيسية - خلفية متدرجة أنيقة ===== */
+.friends-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0b3b2c 0%, #1a5e48 50%, #2a7e62 100%);
+  padding: 20px;
+  direction: rtl;
+  font-family: 'Cairo', sans-serif;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* تأثير زخرفي في الخلفية */
+.friends-page::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.05"><path d="M50 0 L100 50 L50 100 L0 50 Z" fill="%23d4af37"/></svg>');
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+
+/* الحاوية الرئيسية */
+.friends-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 24px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  border: 2px solid rgba(212, 175, 55, 0.3);
+  position: relative;
+  z-index: 2;
+}
+
+/* ===== الهيدر ===== */
+.friends-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  background: linear-gradient(135deg, #1a3b32, #2a5e4a);
+  color: white;
+  border-bottom: 3px solid #d4af37;
+  position: relative;
+  overflow: hidden;
+}
+
+.friends-header::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.2) 0%, transparent 70%);
+  animation: rotate 20s linear infinite;
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.friends-header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  position: relative;
+  z-index: 2;
+}
+
+.back-btn {
+  background: rgba(255, 255, 255, 0.15);
+  border: 2px solid #d4af37;
+  color: white;
+  padding: 8px 20px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+  z-index: 2;
+  backdrop-filter: blur(5px);
+}
+
+.back-btn:hover {
+  background: #d4af37;
+  color: #1a3b32;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3);
+}
+
+/* ===== زر الشات في الهيدر ===== */
+.chat-list-btn {
+  background: rgba(255, 255, 255, 0.15);
+  border: 2px solid #d4af37;
+  color: white;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  position: relative;
+  z-index: 2;
+  backdrop-filter: blur(5px);
+}
+
+.chat-list-btn:hover {
+  background: #d4af37;
+  color: #1a3b32;
+  transform: scale(1.1) rotate(10deg);
+  box-shadow: 0 8px 20px rgba(212, 175, 55, 0.4);
+}
+
+.chat-list-btn.has-unread {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7); }
+  70% { box-shadow: 0 0 0 15px rgba(212, 175, 55, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+}
+
+.unread-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background: #dc3545;
+  color: white;
+  font-size: 0.7rem;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  border: 2px solid white;
+}
+
+/* ===== رسالة الترحيب ===== */
+.welcome-message {
+  padding: 20px 24px;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(26, 59, 50, 0.05));
+  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.welcome-message h3 {
+  margin: 0;
+  color: #1a3b32;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.welcome-message h3::before {
+  content: '👋';
+  font-size: 1.4rem;
+}
+
+/* ===== التبويبات ===== */
+.friends-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 16px 24px;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(5px);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+  flex-wrap: wrap;
+}
+
+.tab {
+  flex: 1;
+  padding: 10px 20px;
+  border: none;
+  background: rgba(248, 249, 250, 0.8);
+  backdrop-filter: blur(5px);
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: all 0.3s;
+  color: #2d3748;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+.tab.active {
+  background: linear-gradient(135deg, #1a3b32, #2a5e4a);
+  color: white;
+  border-color: #d4af37;
+  box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+}
+
+.tab:hover:not(.active) {
+  background: #d4af37;
+  color: #1a3b32;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(212, 175, 55, 0.2);
+}
+
+/* ===== المحتوى ===== */
+.friends-content {
+  padding: 24px;
+  min-height: 400px;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(5px);
+}
+
+/* ===== قائمة الأصدقاء ===== */
+.friends-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ===== بطاقة الصديق ===== */
+.friend-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  background: linear-gradient(135deg, #ffffff, #f8f9fa);
+  border-radius: 20px;
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  transition: all 0.3s;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.friend-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(26, 59, 50, 0.2);
+  border-color: #d4af37;
+}
+
+.friend-avatar {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid #d4af37;
+  flex-shrink: 0;
+  box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+}
+
+.friend-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatar-placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #1a3b32, #2a5e4a);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.friend-info {
+  flex: 1;
+  min-width: 200px;
+}
+
+.friend-info h3 {
+  margin: 0 0 4px 0;
+  color: #1a3b32;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.friend-info p {
+  margin: 0 0 4px 0;
+  color: #4a5568;
+  font-size: 0.9rem;
+}
+
+.friend-info small {
+  color: #718096;
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.friend-info small::before {
+  content: '🤝';
+  font-size: 0.8rem;
+}
+
+/* ===== أزرار الإجراءات ===== */
+.friend-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 0;
+  flex-wrap: wrap;
+}
+
+/* زر الشات */
+.chat-friend-btn {
+  padding: 10px 24px;
+  background: linear-gradient(135deg, #1a3b32, #2a5e4a);
+  color: white;
+  border: 2px solid #d4af37;
+  border-radius: 40px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 100px;
+  box-shadow: 0 4px 12px rgba(26, 59, 50, 0.2);
+}
+
+.chat-friend-btn:hover {
+  background: #d4af37;
+  color: #1a3b32;
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 12px 25px rgba(212, 175, 55, 0.4);
+}
+/* زر الإزالة */
+.remove-btn {
+  padding: 10px 24px;
+  background: transparent;
+  color: #dc3545;
+  border: 2px solid #dc3545;
+  border-radius: 40px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 100px;
+}
+
+.remove-btn:hover {
+  background: #dc3545;
+  color: white;
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 12px 25px rgba(220, 53, 69, 0.3);
+}
+
+/* ===== قائمة المحادثات الأخيرة ===== */
+.recent-chats {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(248, 249, 250, 0.95));
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  margin: 15px 20px;
+  padding: 16px 0;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  border: 2px solid rgba(212, 175, 55, 0.3);
+}
+
+.recent-chats h3 {
+  margin: 0 0 12px 0;
+  padding: 0 20px 12px;
+  color: #1a3b32;
+  font-size: 1.2rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 2px solid #d4af37;
+}
+
+.recent-chats h3::before {
+  content: '💬';
+  font-size: 1.3rem;
+}
+
+/* عنصر المحادثة */
+.chat-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  cursor: pointer;
+  transition: all 0.3s;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+}
+
+.chat-item:hover {
+  background: rgba(212, 175, 55, 0.1);
+  transform: translateX(-5px);
+}
+
+.chat-item:last-child {
+  border-bottom: none;
+}
+
+/* صورة المحادثة */
+.chat-item-avatar {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid #d4af37;
+  flex-shrink: 0;
+}
+
+.chat-item-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatar-placeholder-small {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #1a3b32, #2a5e4a);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+/* شارة الأدمن */
+.admin-badge-small {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  background: #d4af37;
+  color: #1a3b32;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  border: 2px solid white;
+  font-weight: bold;
+}
+
+/* معلومات المحادثة */
+.chat-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.chat-item-info h4 {
+  margin: 0 0 4px 0;
+  color: #1a3b32;
+  font-size: 1rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* آخر رسالة */
+.last-message {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #4a5568;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 180px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.last-message::before {
+  content: '💬';
+  font-size: 0.7rem;
+  opacity: 0.7;
+}
+
+/* الجانب الأيمن */
+.chat-item-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  min-width: 70px;
+}
+
+/* وقت الرسالة */
+.chat-time {
+  font-size: 0.7rem;
+  color: #718096;
+  white-space: nowrap;
+  direction: ltr;
+}
+
+/* عدد الرسائل غير المقروءة */
+.chat-unread-badge {
+  background: #d4af37;
+  color: #1a3b32;
+  font-size: 0.7rem;
+  font-weight: bold;
+  min-width: 20px;
+  height: 20px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 6px;
+}
+
+/* ===== تحميل ===== */
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid rgba(212, 175, 55, 0.2);
+  border-top-color: #d4af37;
+  border-right-color: #1a3b32;
+  border-radius: 50%;
+  animation: spin 1s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
+  margin-bottom: 20px;
+}
+
+/* ===== لا توجد بيانات ===== */
+.no-data {
+  text-align: center;
+  padding: 60px 20px;
+  color: #4a5568;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 20px;
+  border: 2px dashed rgba(212, 175, 55, 0.3);
+}
+
+.search-friends-btn {
+  margin-top: 20px;
+  padding: 12px 35px;
+  background: linear-gradient(135deg, #1a3b32, #2a5e4a);
+  color: white;
+  border: 2px solid #d4af37;
+  border-radius: 40px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.3s;
+  box-shadow: 0 5px 15px rgba(26, 59, 50, 0.3);
+}
+
+.search-friends-btn:hover {
+  background: #d4af37;
+  color: #1a3b32;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(212, 175, 55, 0.4);
+}
+
+/* ===== الوضع الليلي ===== */
+.dark-mode .friends-page {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #2d3748 100%);
+}
+
+.dark-mode .friends-container {
+  background: rgba(30, 41, 59, 0.95);
+  backdrop-filter: blur(10px);
+  border-color: rgba(230, 196, 94, 0.3);
+}
+
+.dark-mode .welcome-message {
+  background: linear-gradient(135deg, rgba(230, 196, 94, 0.1), rgba(26, 59, 50, 0.1));
+}
+
+.dark-mode .welcome-message h3 {
+  color: #e6c45e;
+}
+
+.dark-mode .friends-tabs {
+  background: rgba(30, 41, 59, 0.8);
+}
+
+.dark-mode .tab {
+  background: rgba(51, 65, 85, 0.8);
+  color: #e2e8f0;
+}
+
+.dark-mode .friends-content {
+  background: rgba(30, 41, 59, 0.7);
+}
+
+.dark-mode .friend-card {
+  background: linear-gradient(135deg, #1e293b, #0f172a);
+  border-color: rgba(230, 196, 94, 0.2);
+}
+
+.dark-mode .friend-info h3 {
+  color: #e6c45e;
+}
+
+.dark-mode .friend-info p {
+  color: #cbd5e0;
+}
+
+.dark-mode .friend-info small {
+  color: #94a3b8;
+}
+
+.dark-mode .recent-chats {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.95));
+  border-color: rgba(230, 196, 94, 0.3);
+}
+
+.dark-mode .recent-chats h3 {
+  color: #e6c45e;
+}
+
+.dark-mode .chat-item:hover {
+  background: rgba(230, 196, 94, 0.1);
+}
+
+.dark-mode .chat-item-info h4 {
+  color: #e2e8f0;
+}
+
+.dark-mode .last-message {
+  color: #94a3b8;
+}
+
+.dark-mode .chat-time {
+  color: #64748b;
+}
+
+.dark-mode .no-data {
+  color: #94a3b8;
+  background: rgba(30, 41, 59, 0.5);
+  border-color: rgba(230, 196, 94, 0.2);
+}
+
+/* ===== استعلامات الوسائط ===== */
+@media (max-width: 768px) {
+  .friends-page {
+    padding: 10px;
+  }
+
+  .friend-card {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .friend-info {
+    text-align: center;
+  }
+
+  .friend-actions {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .chat-friend-btn,
+  .remove-btn {
+    flex: 1;
+    min-width: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .friends-header {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .friends-header h1 {
+    order: 2;
+    width: 100%;
+    text-align: center;
+  }
+
+  .back-btn {
+    order: 1;
+  }
+
+  .chat-list-btn {
+    order: 3;
+  }
+
+  .friends-tabs {
+    flex-direction: column;
+  }
+
+  .tab {
+    width: 100%;
+  }
+
+  .friend-actions {
+    flex-direction: column;
+  }
+
+  .chat-friend-btn,
+  .remove-btn {
+    width: 100%;
+  }
+
+  .chat-item {
+    flex-wrap: wrap;
+  }
+
+  .chat-item-info {
+    min-width: 100%;
+    order: 2;
+  }
+
+  .chat-item-right {
+    order: 1;
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+/* ===== بطاقة الطلب المرسل (Sent Request) - شكل محسن ===== */
+.sent-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  background: white;
+  border-radius: 20px;
+  margin-bottom: 12px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.dark-mode .sent-card {
+  background: #1e293b;
+  border-color: #334155;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.sent-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  border-color: #d4af37;
+}
+
+.dark-mode .sent-card:hover {
+  box-shadow: 0 8px 20px rgba(212, 175, 55, 0.2);
+}
+
+/* صورة المستخدم */
+.sent-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid #d4af37;
+  flex-shrink: 0;
+  box-shadow: 0 4px 10px rgba(212, 175, 55, 0.3);
+  transition: transform 0.3s ease;
+}
+
+.sent-card:hover .sent-avatar {
+  transform: scale(1.05);
+}
+
+.sent-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatar-placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #1a3b32, #2a5e4a);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  font-weight: bold;
+}
+
+/* معلومات الطلب */
+.sent-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.sent-info h3 {
+  margin: 0 0 6px 0;
+  color: #1a3b32;
+  font-size: 1.2rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dark-mode .sent-info h3 {
+  color: #d4af37;
+}
+
+/* شارة "في الانتظار" */
+.pending-badge {
+  display: inline-block;
+  background: #ffc107;
+  color: #1a3b32;
+  padding: 4px 12px;
+  border-radius: 30px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  box-shadow: 0 2px 5px rgba(255, 193, 7, 0.3);
+  white-space: nowrap;
+}
+
+.dark-mode .pending-badge {
+  background: #e6c45e;
+  color: #0f172a;
+}
+
+/* معلومات الوقت */
+.sent-info small {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #718096;
+  font-size: 0.8rem;
+  margin-top: 4px;
+}
+
+.dark-mode .sent-info small {
+  color: #94a3b8;
+}
+
+.sent-info small::before {
+  content: '📅';
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+/* زر الإلغاء */
+.cancel-btn {
+  padding: 10px 20px;
+  background: transparent;
+  color: #dc3545;
+  border: 2px solid #dc3545;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 100px;
+  box-shadow: 0 2px 5px rgba(220, 53, 69, 0.1);
+}
+
+.cancel-btn:hover {
+  background: #dc3545;
+  color: white;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 15px rgba(220, 53, 69, 0.3);
+}
+
+.cancel-btn::before {
+  content: '✕';
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+/* حالة عدم وجود بيانات */
+.no-data {
+  text-align: center;
+  padding: 60px 20px;
+  color: #718096;
+  background: #f8f9fa;
+  border-radius: 16px;
+  border: 2px dashed #e2e8f0;
+}
+
+.dark-mode .no-data {
+  background: #0f172a;
+  color: #94a3b8;
+  border-color: #334155;
+}
+
+/* ===== للشاشات الصغيرة ===== */
+@media (max-width: 768px) {
+  .sent-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .sent-avatar {
+    width: 70px;
+    height: 70px;
+    margin-bottom: 5px;
+  }
+
+  .sent-info h3 {
+    justify-content: center;
+  }
+
+  .sent-info small {
+    justify-content: center;
+  }
+
+  .cancel-btn {
+    width: 100%;
+    margin-top: 5px;
+  }
+}
+
+@media (max-width: 480px) {
+  .sent-card {
+    padding: 16px;
+  }
+
+  .sent-avatar {
+    width: 60px;
+    height: 60px;
+  }
+
+  .sent-info h3 {
+    font-size: 1.1rem;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .pending-badge {
+    align-self: center;
+  }
+}
+/* ===== بطاقة طلب الصداقة (Request) - شكل محسن ===== */
+.request-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  background: white;
+  border-radius: 20px;
+  margin-bottom: 12px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  border-right: 4px solid #d4af37;
+}
+
+.dark-mode .request-card {
+  background: #1e293b;
+  border-color: #334155;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  border-right-color: #e6c45e;
+}
+
+.request-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  border-color: #d4af37;
+}
+
+.dark-mode .request-card:hover {
+  box-shadow: 0 8px 20px rgba(212, 175, 55, 0.2);
+}
+
+/* صورة المستخدم */
+.request-avatar {
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid #d4af37;
+  flex-shrink: 0;
+  box-shadow: 0 4px 10px rgba(212, 175, 55, 0.3);
+  transition: transform 0.3s ease;
+}
+
+.request-card:hover .request-avatar {
+  transform: scale(1.05);
+}
+
+.request-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.request-avatar .avatar-placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #1a3b32, #2a5e4a);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+/* معلومات الطلب */
+.request-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.request-info h3 {
+  margin: 0 0 4px 0;
+  color: #1a3b32;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.dark-mode .request-info h3 {
+  color: #d4af37;
+}
+
+/* معلومات الوقت */
+.request-info small {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #718096;
+  font-size: 0.8rem;
+}
+
+.dark-mode .request-info small {
+  color: #94a3b8;
+}
+
+.request-info small::before {
+  content: '⏱️';
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+/* أزرار الإجراءات */
+.request-actions {
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* زر القبول */
+.accept-btn {
+  padding: 10px 22px;
+  background: linear-gradient(135deg, #28a745, #218838);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 90px;
+  box-shadow: 0 2px 5px rgba(40, 167, 69, 0.2);
+}
+
+.accept-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 15px rgba(40, 167, 69, 0.3);
+  background: linear-gradient(135deg, #34ce57, #28a745);
+}
+
+.accept-btn::before {
+  content: '✓';
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+/* زر الرفض */
+.reject-btn {
+  padding: 10px 22px;
+  background: transparent;
+  color: #dc3545;
+  border: 2px solid #dc3545;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 90px;
+  box-shadow: 0 2px 5px rgba(220, 53, 69, 0.1);
+}
+
+.reject-btn:hover {
+  background: #dc3545;
+  color: white;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 15px rgba(220, 53, 69, 0.3);
+}
+
+.reject-btn::before {
+  content: '✕';
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+/* حالة عدم وجود بيانات */
+.no-data {
+  text-align: center;
+  padding: 60px 20px;
+  color: #718096;
+  background: #f8f9fa;
+  border-radius: 16px;
+  border: 2px dashed #e2e8f0;
+}
+
+.dark-mode .no-data {
+  background: #0f172a;
+  color: #94a3b8;
+  border-color: #334155;
+}
+
+/* ===== للشاشات الصغيرة ===== */
+@media (max-width: 768px) {
+  .request-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+    border-right: 4px solid #d4af37;
+    border-top: 4px solid #d4af37;
+  }
+
+  .request-avatar {
+    width: 70px;
+    height: 70px;
+    margin-bottom: 5px;
+  }
+
+  .request-info {
+    text-align: center;
+  }
+
+  .request-info h3 {
+    justify-content: center;
+  }
+
+  .request-info small {
+    justify-content: center;
+  }
+
+  .request-actions {
+    width: 100%;
+    flex-direction: row;
+    justify-content: center;
+  }
+
+  .accept-btn,
+  .reject-btn {
+    flex: 1;
+    max-width: 120px;
+  }
+}
+
+@media (max-width: 480px) {
+  .request-card {
+    padding: 16px;
+  }
+
+  .request-avatar {
+    width: 60px;
+    height: 60px;
+  }
+
+  .request-info h3 {
+    font-size: 1.1rem;
+  }
+
+  .request-actions {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .accept-btn,
+  .reject-btn {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+/* تأثير ظهور جديد */
+@keyframes requestPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(212, 175, 55, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(212, 175, 55, 0);
+  }
+}
+
+.request-card.new-request {
+  animation: requestPulse 2s ease;
+}

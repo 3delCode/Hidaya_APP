@@ -1,0 +1,867 @@
+/* src/pages/LessonDetailsPage.css */
+
+.lesson-details-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+  padding: 20px;
+  direction: rtl;
+  font-family: 'Cairo', sans-serif;
+}
+
+.dark-mode .lesson-details-page {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+}
+
+.lesson-details-container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* ===== الهيدر ===== */
+.lesson-header {
+  background: linear-gradient(135deg, #1a3b32, #2a5e4a);
+  color: white;
+  padding: 16px 24px;
+  border-radius: 50px;
+  margin-bottom: 30px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  border: 2px solid #d4af37;
+  position: relative;
+  overflow: hidden;
+}
+
+.lesson-header::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.2) 0%, transparent 70%);
+  animation: rotate 20s linear infinite;
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.lesson-header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  position: relative;
+  z-index: 2;
+}
+
+.lesson-header .back-btn {
+  background: rgba(255, 255, 255, 0.15);
+  border: 2px solid #d4af37;
+  color: white;
+  padding: 8px 20px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  position: relative;
+  z-index: 2;
+  backdrop-filter: blur(5px);
+}
+
+.lesson-header .back-btn:hover {
+  background: #d4af37;
+  color: #1a3b32;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3);
+}
+
+/* ===== مشغل الفيديو ===== */
+.video-container {
+  background: black;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 30px;
+  aspect-ratio: 16 / 9;
+  border: 3px solid #d4af37;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  position: relative;
+}
+
+.video-container iframe,
+.video-container .video-player {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* شريط التقدم */
+.progress-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.2);
+  z-index: 10;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #d4af37, #e6c45e);
+  transition: width 0.3s ease;
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+}
+
+/* ===== معلومات الدرس ===== */
+.lesson-info-section {
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  margin-bottom: 30px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.dark-mode .lesson-info-section {
+  background: #1e293b;
+  border-color: #334155;
+}
+
+/* إحصائيات الدرس */
+.lesson-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px 20px;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.dark-mode .lesson-stats {
+  border-bottom-color: #334155;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #718096;
+  font-size: 0.9rem;
+  background: #f8f9fa;
+  padding: 6px 15px;
+  border-radius: 30px;
+  border: 1px solid #e2e8f0;
+}
+
+.dark-mode .stat-item {
+  background: #0f172a;
+  color: #94a3b8;
+  border-color: #334155;
+}
+
+.stat-item.level {
+  background: #d4af37;
+  color: #1a3b32;
+  font-weight: 700;
+  border-color: #d4af37;
+}
+
+.stat-item.level.beginner {
+  background: #27ae60;
+  color: white;
+}
+
+.stat-item.level.intermediate {
+  background: #f39c12;
+  color: white;
+}
+
+.stat-item.level.advanced {
+  background: #e74c3c;
+  color: white;
+}
+
+/* أزرار التفاعل */
+.lesson-actions {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.action-btn {
+  padding: 12px 25px;
+  border: 2px solid #d4af37;
+  border-radius: 30px;
+  background: transparent;
+  color: #1a3b32;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 1rem;
+  flex: 1;
+  min-width: 120px;
+}
+
+.dark-mode .action-btn {
+  color: #e2e8f0;
+}
+
+.action-btn:hover {
+  background: #d4af37;
+  color: #1a3b32;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3);
+}
+
+.action-btn.active {
+  background: #d4af37;
+  color: #1a3b32;
+}
+
+.action-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* وصف الدرس */
+.lesson-description {
+  color: #4a5568;
+  line-height: 1.8;
+  margin-bottom: 25px;
+  font-size: 1rem;
+  white-space: pre-wrap;
+}
+
+.dark-mode .lesson-description {
+  color: #cbd5e0;
+}
+
+/* بطاقة المعلم */
+.teacher-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  background: linear-gradient(135deg, #f8f9fa, #ffffff);
+  border-radius: 15px;
+  border-right: 4px solid #d4af37;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.dark-mode .teacher-card {
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  border-right-color: #e6c45e;
+}
+
+.teacher-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid #d4af37;
+  flex-shrink: 0;
+}
+
+.teacher-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatar-placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #1a3b32, #2a5e4a);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+}
+
+.teacher-info {
+  flex: 1;
+}
+
+.teacher-info h3 {
+  margin: 0 0 5px 0;
+  color: #1a3b32;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.dark-mode .teacher-info h3 {
+  color: #d4af37;
+}
+
+.teacher-specialization {
+  color: #718096;
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.teacher-specialization::before {
+  content: '📚';
+  font-size: 0.9rem;
+}
+
+.teacher-bio {
+  color: #4a5568;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.dark-mode .teacher-bio {
+  color: #cbd5e0;
+}
+
+/* ===== التعليقات ===== */
+.comments-section {
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  margin-bottom: 30px;
+  border: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.dark-mode .comments-section {
+  background: #1e293b;
+  border-color: #334155;
+}
+
+.comments-section h3 {
+  margin: 0 0 20px 0;
+  color: #1a3b32;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #d4af37;
+}
+
+.dark-mode .comments-section h3 {
+  color: #d4af37;
+}
+
+.comments-section h3::before {
+  content: '💬';
+  font-size: 1.3rem;
+}
+
+/* إضافة تعليق */
+.add-comment {
+  margin-bottom: 25px;
+}
+
+.add-comment textarea {
+  width: 100%;
+  padding: 15px;
+  border: 2px solid #e2e8f0;
+  border-radius: 15px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.95rem;
+  margin-bottom: 10px;
+  resize: vertical;
+  transition: all 0.3s;
+  background: #f8f9fa;
+}
+
+.dark-mode .add-comment textarea {
+  background: #0f172a;
+  border-color: #475569;
+  color: white;
+}
+
+.add-comment textarea:focus {
+  outline: none;
+  border-color: #d4af37;
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+}
+
+.add-comment button {
+  padding: 12px 30px;
+  background: linear-gradient(135deg, #1a3b32, #2a5e4a);
+  color: white;
+  border: 2px solid #d4af37;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s;
+  width: fit-content;
+}
+
+.add-comment button:hover:not(:disabled) {
+  background: #d4af37;
+  color: #1a3b32;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3);
+}
+
+.add-comment button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* قائمة التعليقات */
+.comments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.comment {
+  display: flex;
+  gap: 15px;
+  padding: 15px;
+  background: #f8f9fa;
+  border-radius: 15px;
+  border-right: 3px solid #d4af37;
+  transition: all 0.3s;
+}
+
+.dark-mode .comment {
+  background: #0f172a;
+  border-right-color: #e6c45e;
+}
+
+.comment:hover {
+  transform: translateX(-5px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.comment-avatar {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid #d4af37;
+  flex-shrink: 0;
+}
+
+.comment-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatar-placeholder-small {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #1a3b32, #2a5e4a);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+.comment-content {
+  flex: 1;
+}
+
+.comment-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 5px;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.comment-header h4 {
+  margin: 0;
+  color: #1a3b32;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.dark-mode .comment-header h4 {
+  color: #d4af37;
+}
+
+.comment-date {
+  color: #94a3b8;
+  font-size: 0.7rem;
+}
+
+.comment-content p {
+  margin: 0;
+  color: #4a5568;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.dark-mode .comment-content p {
+  color: #cbd5e0;
+}
+
+.no-comments {
+  text-align: center;
+  color: #94a3b8;
+  padding: 30px;
+  font-size: 0.95rem;
+}
+
+/* ===== دروس مقترحة ===== */
+.suggested-section {
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  border: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.dark-mode .suggested-section {
+  background: #1e293b;
+  border-color: #334155;
+}
+
+.suggested-section h3 {
+  margin: 0 0 20px 0;
+  color: #1a3b32;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #d4af37;
+}
+
+.dark-mode .suggested-section h3 {
+  color: #d4af37;
+}
+
+.suggested-section h3::before {
+  content: '📚';
+  font-size: 1.3rem;
+}
+
+.suggested-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 15px;
+}
+
+.suggested-card {
+  padding: 15px;
+  background: linear-gradient(135deg, #f8f9fa, #ffffff);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s;
+  border: 1px solid transparent;
+  position: relative;
+  overflow: hidden;
+}
+
+.dark-mode .suggested-card {
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+}
+
+.suggested-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, transparent, rgba(212, 175, 55, 0.1));
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.suggested-card:hover {
+  border-color: #d4af37;
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(212, 175, 55, 0.2);
+}
+
+.suggested-card:hover::before {
+  opacity: 1;
+}
+
+.suggested-card h4 {
+  margin: 0 0 5px 0;
+  color: #1a3b32;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.8em;
+  position: relative;
+  z-index: 2;
+}
+
+.dark-mode .suggested-card h4 {
+  color: #d4af37;
+}
+
+.suggested-card p {
+  margin: 0 0 8px 0;
+  color: #718096;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  position: relative;
+  z-index: 2;
+}
+
+.suggested-duration {
+  font-size: 0.7rem;
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  position: relative;
+  z-index: 2;
+}
+
+/* ===== تحميل وخطأ ===== */
+.lesson-loading,
+.lesson-error {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+  padding: 20px;
+  text-align: center;
+}
+
+.dark-mode .lesson-loading,
+.dark-mode .lesson-error {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+}
+
+.lesson-loading .spinner {
+  width: 60px;
+  height: 60px;
+  border: 5px solid #e2e8f0;
+  border-top-color: #d4af37;
+  border-right-color: #1a3b32;
+  border-radius: 50%;
+  animation: spin 1s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
+  margin-bottom: 20px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.lesson-loading p {
+  color: #1a3b32;
+  font-size: 1.2rem;
+}
+
+.dark-mode .lesson-loading p {
+  color: #d4af37;
+}
+
+.error-icon {
+  font-size: 5rem;
+  margin-bottom: 20px;
+  opacity: 0.7;
+}
+
+.lesson-error h3 {
+  color: #1a3b32;
+  margin-bottom: 10px;
+  font-size: 1.5rem;
+}
+
+.dark-mode .lesson-error h3 {
+  color: #d4af37;
+}
+
+.lesson-error p {
+  color: #718096;
+  margin-bottom: 25px;
+}
+
+.lesson-error button {
+  padding: 12px 30px;
+  background: linear-gradient(135deg, #1a3b32, #2a5e4a);
+  color: white;
+  border: 2px solid #d4af37;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+.lesson-error button:hover {
+  background: #d4af37;
+  color: #1a3b32;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3);
+}
+
+/* ===== استعلامات الوسائط ===== */
+@media (max-width: 768px) {
+  .lesson-header {
+    flex-direction: column;
+    text-align: center;
+    padding: 15px;
+  }
+
+  .lesson-header h1 {
+    font-size: 1.3rem;
+    white-space: normal;
+  }
+
+  .lesson-stats {
+    justify-content: center;
+  }
+
+  .lesson-actions {
+    flex-direction: column;
+  }
+
+  .action-btn {
+    width: 100%;
+  }
+
+  .teacher-card {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .teacher-avatar {
+    width: 70px;
+    height: 70px;
+  }
+
+  .comment {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .comment-avatar {
+    margin: 0 auto;
+  }
+
+  .comment-header {
+    flex-direction: column;
+  }
+
+  .suggested-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .lesson-header h1 {
+    font-size: 1.1rem;
+  }
+
+  .lesson-header .back-btn {
+    padding: 6px 12px;
+    font-size: 0.9rem;
+  }
+
+  .stat-item {
+    font-size: 0.8rem;
+    padding: 4px 10px;
+  }
+
+  .lesson-info-section {
+    padding: 15px;
+  }
+
+  .teacher-card {
+    padding: 15px;
+  }
+
+  .teacher-info h3 {
+    font-size: 1.1rem;
+  }
+
+  .teacher-bio {
+    font-size: 0.85rem;
+  }
+
+  .add-comment button {
+    width: 100%;
+  }
+}
+
+/* تخصيص شريط التمرير */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 10px;
+}
+
+.dark-mode ::-webkit-scrollbar-track {
+  background: #1e293b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #1a3b32, #2a5e4a);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #d4af37;
+}
+
+/* تأثيرات إضافية */
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.action-btn.active {
+  animation: pulse 2s infinite;
+}
+
+/* تحسين ظهور النصوص */
+* {
+  box-sizing: border-box;
+}
+
+/* للشاشات الصغيرة جداً */
+@media (max-width: 360px) {
+  .lesson-header h1 {
+    font-size: 1rem;
+  }
+
+  .stat-item {
+    font-size: 0.75rem;
+    padding: 3px 8px;
+  }
+
+  .action-btn {
+    font-size: 0.9rem;
+    padding: 10px;
+  }
+}

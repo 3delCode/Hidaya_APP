@@ -1,0 +1,1023 @@
+/* SignUp.css - النسخة النهائية المطابقة للصورة */
+
+@keyframes rotate-slow {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes rotate-reverse {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(-360deg);
+    }
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body, #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+}
+
+body {
+    overflow-y: auto;
+}
+
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    background: linear-gradient(135deg, #0b3b2c 0%, #1a5e48 100%);
+    position: relative;
+    font-family: 'Cairo', sans-serif;
+}
+
+.islamic-pattern-auth {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 5L55 20L55 40L30 55L5 40L5 20L30 5Z' fill='none' stroke='rgba(212, 175, 55, 0.1)' stroke-width='1'/%3E%3C/svg%3E");
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+/* ===== Left Card Styles (خلفية بيضاء) ===== */
+.auth-card {
+    width: 450px;
+    background: white;
+    padding: 2.5rem 2.5rem;
+    border-radius: 0px 50px 50px 0px;
+    box-shadow: 10px 0 30px rgba(0, 0, 0, 0.1);
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    max-height: 100vh;
+    box-sizing: border-box;
+    overflow-y: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.auth-card::-webkit-scrollbar {
+    display: none;
+}
+
+/* حاوية المحتوى القابلة للتمرير */
+.auth-card-content {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 5px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.auth-card-content::-webkit-scrollbar {
+    display: none;
+}
+
+.basmala {
+    color: #0b3b2c;
+    font-size: 1.2rem;
+    font-weight: 500;
+    margin-bottom: 0.8rem;
+    font-family: 'Amiri', serif;
+    text-align: center;
+    letter-spacing: 1px;
+    background: #f5f5f5;
+    padding: 0.4rem 1rem;
+    border-radius: 30px;
+    display: inline-block;
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.logo {
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: #0b3b2c;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    letter-spacing: 2px;
+    position: relative;
+}
+
+.logo::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 2px;
+    background: linear-gradient(90deg, #d4af37, #0b3b2c);
+    border-radius: 3px;
+}
+
+/* عنوان الخطوة */
+.steps {
+    color: #0b3b2c;
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    font-weight: 600;
+}
+
+/* ===== Form Styles ===== */
+.form-group {
+    margin-bottom: 0.8rem;
+}
+
+.form-row {
+    display: flex;
+    gap: 0.8rem;
+    margin-bottom: 0.8rem;
+}
+
+.form-row .form-group {
+    flex: 1;
+    margin-bottom: 0;
+}
+
+.auth-card input,
+.auth-card input[type="text"],
+.auth-card input[type="email"],
+.auth-card input[type="number"],
+.auth-card input[type="date"],
+.auth-card input[type="tel"],
+.auth-card input[type="password"] {
+    width: 100%;
+    padding: 0.9rem 1.2rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 15px;
+    font-size: 1rem;
+    transition: all 0.3s;
+    font-family: 'Cairo', sans-serif;
+    direction: rtl;
+    background: white;
+    color: #333;
+}
+
+.auth-card input:focus {
+    outline: none;
+    border-color: #d4af37;
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+}
+
+.auth-card input::placeholder {
+    color: #aaa;
+    font-size: 0.95rem;
+}
+
+.auth-card input.error-input {
+    border-color: #ff4444;
+    background-color: rgba(255, 68, 68, 0.05);
+}
+
+.error-message {
+    color: #ff4444;
+    font-size: 0.8rem;
+    margin-top: 0.3rem;
+    display: block;
+    text-align: right;
+}
+
+/* ===== Password Container ===== */
+.password-container {
+    position: relative;
+    margin-bottom: 0.8rem;
+}
+
+.password-container input {
+    padding-left: 3rem !important;
+}
+
+.eye-icon-left {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    font-size: 1.2rem;
+    color: #666;
+    opacity: 0.7;
+    transition: opacity 0.3s;
+}
+
+.eye-icon-left:hover {
+    opacity: 1;
+}
+
+.password-hint {
+    color: #666;
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+    text-align: center;
+    background: #f5f5f5;
+    padding: 0.8rem;
+    border-radius: 10px;
+}
+
+/* ===== Upload Box ===== */
+.upload-box {
+    width: 150px;
+    height: 150px;
+    border: 3px dashed #d4af37;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.3s;
+    background: #f5f5f5;
+    font-size: 1.2rem;
+    color: #0b3b2c;
+    text-align: center;
+}
+
+.upload-box:hover {
+    border-color: #0b3b2c;
+    transform: scale(1.05);
+    background: rgba(212, 175, 55, 0.1);
+}
+
+.upload-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.photo-hint {
+    color: #666;
+    font-size: 0.9rem;
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+/* ===== Buttons ===== */
+.btn-auth {
+    width: 100%;
+    padding: 0.9rem;
+    background: linear-gradient(135deg, #0b3b2c, #1a5e48);
+    color: white;
+    border: none;
+    border-radius: 15px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 1.2rem;
+    font-family: 'Cairo', sans-serif;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.btn-auth:hover:not(:disabled) {
+    background: linear-gradient(135deg, #1a5e48, #0b3b2c);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.btn-auth:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.back-btn {
+    width: 100%;
+    padding: 0.8rem;
+    background: transparent !important;
+    color: #666 !important;
+    border: 2px solid #e0e0e0 !important;
+    border-radius: 15px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 0.5rem;
+    font-family: 'Cairo', sans-serif;
+}
+
+.back-btn:hover:not(:disabled) {
+    background: rgba(0, 0, 0, 0.02) !important;
+    color: #0b3b2c !important;
+    border-color: #0b3b2c !important;
+    transform: translateY(-2px);
+}
+
+/* ===== Auth Footer ===== */
+.auth-footer {
+    text-align: center;
+    margin-top: 1.2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.auth-footer p {
+    color: #666;
+    font-size: 0.95rem;
+}
+
+.auth-link {
+    color: #0b3b2c;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: color 0.3s;
+    position: relative;
+    padding-bottom: 2px;
+}
+
+.auth-link:hover {
+    color: #d4af37;
+}
+
+.auth-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #d4af37;
+    transition: width 0.3s;
+}
+
+.auth-link:hover::after {
+    width: 100%;
+}
+
+/* ===== Form Options (لـ Login) ===== */
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 1rem 0;
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #333;
+    cursor: pointer;
+}
+
+.remember-me input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+.forgot-password {
+    color: #1a5e48;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.3s;
+}
+
+.forgot-password:hover {
+    color: #d4af37;
+}
+
+/* ===== OTP Styles ===== */
+.otp-text {
+    color: #333;
+    text-align: center;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+    background: #f5f5f5;
+    padding: 0.8rem;
+    border-radius: 10px;
+    border-right: 4px solid #d4af37;
+}
+
+/* ===== Right Info Section ===== */
+.auth-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    padding: 3rem;
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.2);
+}
+
+/* ===== Islamic Geometric Logo ===== */
+.islamic-geo-logo {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.islamic-geo-logo .circle-outer {
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    border: 3px solid #d4af37;
+    border-radius: 50%;
+    animation: rotate-slow 20s linear infinite !important;
+}
+
+.islamic-geo-logo .circle-inner {
+    position: absolute;
+    width: 65px;
+    height: 65px;
+    border: 2px dashed #d4af37;
+    border-radius: 50%;
+    animation: rotate-reverse 15s linear infinite !important;
+}
+
+.islamic-geo-logo .star-big {
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-left: 20px solid transparent;
+    border-right: 20px solid transparent;
+    border-bottom: 35px solid #d4af37;
+    transform: rotate(35deg);
+}
+
+.islamic-geo-logo .star-big::before,
+.islamic-geo-logo .star-big::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-left: 20px solid transparent;
+    border-right: 20px solid transparent;
+    border-bottom: 35px solid #d4af37;
+}
+
+.islamic-geo-logo .star-big::before {
+    transform: rotate(-70deg);
+    top: -20px;
+    left: -20px;
+}
+
+.islamic-geo-logo .star-big::after {
+    transform: rotate(70deg);
+    top: -20px;
+    left: -20px;
+}
+
+.islamic-geo-logo .crescent-big {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    background: transparent;
+    border-radius: 50%;
+    box-shadow: -6px -6px 0 0 #d4af37 !important;
+    transform: rotate(20deg);
+    right: 10px;
+    top: 10px;
+}
+
+.islamic-geo-logo .dots {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.islamic-geo-logo .dots span {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: #d4af37;
+    border-radius: 50%;
+}
+
+.islamic-geo-logo .dots span:nth-child(1) { top: 10px; left: 15px; }
+.islamic-geo-logo .dots span:nth-child(2) { bottom: 10px; right: 20px; }
+.islamic-geo-logo .dots span:nth-child(3) { top: 35px; right: 10px; }
+.islamic-geo-logo .dots span:nth-child(4) { bottom: 25px; left: 15px; }
+
+.auth-info h2 {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+    color: #d4af37;
+}
+
+.auth-info p {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    opacity: 0.9;
+    max-width: 500px;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 1.5rem;
+    border-radius: 20px;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+/* نص الجانب الأيمن في الصورة */
+.auth-info .highlight {
+    color: #d4af37;
+    font-weight: 700;
+    font-size: 1.3rem;
+    margin-top: 1rem;
+}
+
+/* ===== Dark Mode ===== */
+body.dark-mode .auth-card {
+    background: #2c3e50;
+    color: #ecf0f1;
+}
+
+body.dark-mode .basmala {
+    color: #d4af37;
+    background: rgba(212, 175, 55, 0.15);
+}
+
+body.dark-mode .logo {
+    color: #d4af37;
+}
+
+body.dark-mode .steps {
+    color: #d4af37;
+}
+
+body.dark-mode .auth-card input,
+body.dark-mode .auth-card input[type="text"],
+body.dark-mode .auth-card input[type="email"],
+body.dark-mode .auth-card input[type="number"],
+body.dark-mode .auth-card input[type="date"],
+body.dark-mode .auth-card input[type="tel"],
+body.dark-mode .auth-card input[type="password"] {
+    background: #34495e;
+    color: #ecf0f1;
+    border-color: #d4af37;
+}
+
+body.dark-mode .auth-card input::placeholder {
+    color: #95a5a6;
+}
+
+body.dark-mode .auth-footer p {
+    color: #bdc3c7;
+}
+
+body.dark-mode .auth-link {
+    color: #d4af37;
+}
+
+body.dark-mode .forgot-password {
+    color: #d4af37;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+    .auth-page {
+        flex-direction: column;
+    }
+
+    .auth-info {
+        order: 1;
+        padding: 2rem 1.5rem 1rem;
+        background: transparent;
+        border-radius: 0 0 30px 30px;
+        margin-bottom: 0.5rem;
+        width: 100%;
+    }
+
+    .auth-card {
+        order: 2;
+        width: 100%;
+        border-radius: 30px 30px 0 0;
+        min-height: auto;
+        height: auto;
+        padding: 2rem 1.5rem;
+        box-shadow: 0 -5px 25px rgba(0, 0, 0, 0.15);
+        border-top: 3px solid #d4af37;
+        margin-top: 0;
+    }
+
+    .islamic-geo-logo {
+        width: 80px;
+        height: 80px;
+    }
+
+    .auth-info h2 {
+        font-size: 1.5rem;
+    }
+
+    .auth-info p {
+        font-size: 1rem;
+        padding: 1rem;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .auth-card {
+        padding: 1.5rem 1.2rem;
+    }
+
+    .logo {
+        font-size: 2rem;
+    }
+}
+/* ===== نصوص ثابتة باللون الأبيض في كل الأوضاع ===== */
+
+/* النصوص في الجانب الأيمن */
+.auth-info,
+.auth-info h2,
+.auth-info p,
+.auth-info .highlight {
+    color: white !important;  /* أبيض ثابت */
+}
+
+/* أي نصوص داخل auth-info */
+.auth-info * {
+    color: white !important;
+}
+
+/* التأكد من النص المحدد في الصورة */
+.auth-info p {
+    color: white !important;
+    opacity: 1 !important;  /* إزالة الشفافية */
+}
+
+.auth-info .highlight {
+    color: #d4af37 !important;  /* دهب للتمييز */
+}
+/* ===== نص مجتمع إسلامي آمن - ذهبي ثابت ===== */
+.auth-info h2 {
+    color: #d4af37 !important;  /* ذهبي ثابت */
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);  /* ظل خفيف */
+    font-weight: 700;
+}
+
+/* لو عايز تتأكد إنه مش بيتغير في أي وضع */
+body.dark-mode .auth-info h2,
+body:not(.dark-mode) .auth-info h2 {
+    color: #d4af37 !important;
+}
+/* ===== تنسيق زر تسجيل الدخول تحت النص ===== */
+.auth-footer {
+    text-align: center;
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.auth-footer p {
+    color: #666;
+    font-size: 1rem;
+    margin: 0;
+}
+
+.auth-link {
+    display: inline-block;
+    width: auto;
+    min-width: 200px;
+    padding: 0.9rem 2rem;
+    background: linear-gradient(135deg, #0b3b2c, #1a5e48);
+    color: white !important;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-decoration: none;
+    text-align: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(11, 59, 44, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.auth-link:hover {
+    background: linear-gradient(135deg, #1a5e48, #0b3b2c);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+    color: white !important;
+}
+
+.auth-link:active {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 15px rgba(11, 59, 44, 0.3);
+}
+
+.auth-link::after {
+    display: none; /* إخفاء الخط اللي كان تحت الرابط */
+}
+
+/* ===== Dark Mode للزر ===== */
+body.dark-mode .auth-link {
+    background: linear-gradient(135deg, #d4af37, #b8860b);
+    color: #2c3e50 !important;
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+}
+
+body.dark-mode .auth-link:hover {
+    background: linear-gradient(135deg, #b8860b, #d4af37);
+    box-shadow: 0 8px 25px rgba(212, 175, 55, 0.5);
+    color: #2c3e50 !important;
+}
+/* ===== تنسيق زرار تذكرني ===== */
+.remember-me {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: color 0.3s ease;
+}
+
+/* الوضع النهاري - أسود */
+body:not(.dark-mode) .remember-me {
+    color: #333;
+}
+
+/* الوضع الليلي - أبيض */
+body.dark-mode .remember-me {
+    color: #ecf0f1;
+}
+
+/* تنسيق الـ checkbox نفسه */
+.remember-me input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: #d4af37;  /* لون العلامة */
+    border: 2px solid currentColor;
+    border-radius: 4px;
+    transition: all 0.3s;
+}
+
+/* تحسين مظهر الـ checkbox */
+.remember-me input[type="checkbox"]:checked {
+    background-color: #d4af37;
+    border-color: #d4af37;
+}
+
+/* تأثير hover */
+.remember-me:hover {
+    color: #d4af37;
+}
+/* ===== OTP Container Styles ===== */
+.otp-container {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin: 1.5rem 0;
+}
+
+.otp-input {
+    width: 50px;
+    height: 60px;
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    background: white;
+    color: #333;
+    transition: all 0.3s;
+}
+
+.otp-input:focus {
+    outline: none;
+    border-color: #d4af37;
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+}
+
+.otp-input.error-input {
+    border-color: #ff4444;
+    background-color: rgba(255, 68, 68, 0.05);
+}
+
+.otp-error {
+    text-align: center;
+    margin-top: -0.5rem;
+    margin-bottom: 1rem;
+}
+
+/* Dark Mode للـ OTP */
+body.dark-mode .otp-input {
+    background: #34495e;
+    color: #ecf0f1;
+    border-color: #d4af37;
+}
+
+/* Responsive للـ OTP */
+@media (max-width: 480px) {
+    .otp-container {
+        gap: 5px;
+    }
+    
+    .otp-input {
+        width: 40px;
+        height: 50px;
+        font-size: 1.2rem;
+    }
+}
+/* =====================================
+   ✅ OTP Container - 4 أرقام
+   ===================================== */
+.otp-container {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin: 25px 0 15px;
+  direction: ltr;
+  flex-wrap: wrap;
+}
+
+.otp-input {
+  width: 75px;
+  height: 75px;
+  border: 2px solid var(--border-color, #e2e8f0);
+  border-radius: 15px;
+  font-size: 2.2rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--text-dark, #1a3b32);
+  background: var(--bg-white, white);
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  outline: none;
+}
+
+.otp-input:focus {
+  border-color: var(--gold-primary, #d4af37);
+  box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.25);
+  transform: scale(1.05);
+}
+
+.otp-input.error {
+  border-color: #f44336;
+  background: rgba(244, 67, 54, 0.05);
+  animation: shake 0.3s ease;
+}
+
+.otp-input:disabled {
+  background: var(--bg-soft, #f1f5f9);
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+/* =====================================
+   ✅ أزرار OTP
+   ===================================== */
+.otp-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid var(--gold-primary, #d4af37);
+  color: var(--text-dark, #1a3b32);
+  padding: 12px 24px;
+  border-radius: 30px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-outline:hover:not(:disabled) {
+  background: var(--gold-primary, #d4af37);
+  color: white;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3);
+}
+
+.btn-outline:active:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.btn-link {
+  background: transparent;
+  border: none;
+  color: var(--text-light, #718096);
+  padding: 10px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.btn-link:hover:not(:disabled) {
+  color: var(--gold-primary, #d4af37);
+  transform: translateX(-5px);
+}
+
+.btn-icon {
+  font-size: 1.1rem;
+}
+
+/* سبينر صغير */
+.spinner-small {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+  margin-left: 8px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* رسالة الخطأ */
+.error-message.otp-error {
+  text-align: center;
+  color: #f44336;
+  font-size: 0.9rem;
+  margin: -5px 0 15px;
+  display: block;
+}
+
+/* =====================================
+   📱 للشاشات الصغيرة
+   ===================================== */
+@media (max-width: 480px) {
+  .otp-input {
+    width: 60px;
+    height: 60px;
+    font-size: 1.8rem;
+  }
+  
+  .otp-container {
+    gap: 8px;
+  }
+  
+  .btn-outline {
+    padding: 10px 20px;
+    font-size: 0.9rem;
+  }
+}
+
+/* =====================================
+   ✨ تأثيرات إضافية
+   ===================================== */
+.otp-text {
+  text-align: center;
+  color: var(--text-light, #4a5568);
+  margin: 20px 0 10px;
+  font-size: 1rem;
+  background: var(--bg-soft, #f1f5f9);
+  padding: 10px;
+  border-radius: 30px;
+}
+
+.btn-auth:disabled,
+.btn-outline:disabled,
+.btn-link:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+}

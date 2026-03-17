@@ -1,0 +1,426 @@
+/* src/pages/StoryViewer.css */
+
+/* ====== الحاوية الرئيسية ====== */
+.story-viewer-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.9);
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.story-viewer-overlay.fullscreen {
+  padding: 0;
+}
+
+.story-viewer-overlay.fullscreen .story-viewer-container {
+  max-width: 100%;
+  max-height: 100vh;
+  width: 100vw;
+  height: 100vh;
+  border-radius: 0;
+}
+
+.story-viewer-overlay.dark-mode {
+  background-color: rgba(0, 0, 0, 0.95);
+}
+
+.story-viewer-container {
+  width: 100%;
+  max-width: 400px;
+  height: 600px;
+  background-color: #000;
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+/* ====== شريط التقدم ====== */
+.stories-progress-container {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  gap: 4px;
+  z-index: 20;
+}
+
+.story-progress-bar {
+  height: 3px;
+  background-color: rgba(255, 255, 255, 0.3);
+  border-radius: 3px;
+  transition: width 0.1s linear;
+  flex: 1;
+}
+
+/* ====== الهيدر ====== */
+.story-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  z-index: 20;
+  padding: 15px;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.7), transparent);
+}
+
+.story-user-photo {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #fff;
+}
+
+.story-user-info {
+  flex: 1;
+  margin-left: 10px;
+  color: #fff;
+}
+
+.story-user-name {
+  font-weight: bold;
+  display: block;
+  font-size: 14px;
+}
+
+.story-time {
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+.story-close {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 10px;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background-color 0.3s;
+  z-index: 21;
+}
+
+.story-close:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* ====== محتوى القصة ====== */
+.story-content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #000;
+  position: relative;
+}
+
+.story-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background-color: #000;
+}
+
+.story-video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background-color: #000;
+}
+
+/* ====== نص القصة ====== */
+.story-text-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20px;
+  text-align: center;
+  font-size: 18px;
+  background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+  color: white;
+  z-index: 15;
+  word-wrap: break-word;
+}
+
+/* ====== تحكمات الفيديو المتقدمة ====== */
+.story-video-controls {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.9), rgba(0,0,0,0.5));
+  padding: 25px 20px;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  backdrop-filter: blur(5px);
+}
+
+.video-seek-bar {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.seek-slider {
+  width: 100%;
+  height: 5px;
+  -webkit-appearance: none;
+  background: linear-gradient(to right, #fff, #fff);
+  background-size: 0% 100%;
+  background-repeat: no-repeat;
+  background-color: rgba(255,255,255,0.3);
+  border-radius: 10px;
+  outline: none;
+  cursor: pointer;
+}
+
+.seek-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  background: #fff;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+  border: 2px solid rgba(255,255,255,0.5);
+}
+
+.seek-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+}
+
+.time-display {
+  color: #fff;
+  font-size: 13px;
+  text-align: right;
+  font-family: 'Courier New', monospace;
+  direction: ltr;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+  letter-spacing: 0.5px;
+}
+
+.controls-row {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  justify-content: space-between;
+  padding: 0 5px;
+}
+
+.video-control-btn {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 22px;
+  cursor: pointer;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  background-color: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.video-control-btn:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+  transform: scale(1.1);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* ====== تحسين شريط الصوت ====== */
+.volume-control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.volume-slider-container {
+  position: absolute;
+  bottom: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(30, 30, 30, 0.95);
+  padding: 15px 10px;
+  border-radius: 30px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 120px;
+  animation: slideUp 0.2s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+.volume-slider {
+  width: 100px;
+  height: 6px;
+  -webkit-appearance: none;
+  background: linear-gradient(to right, #4CAF50, #4CAF50);
+  background-size: 0% 100%;
+  background-repeat: no-repeat;
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  outline: none;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  background: #fff;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  border: 2px solid #4CAF50;
+}
+
+.volume-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.3);
+  box-shadow: 0 4px 12px rgba(76, 175, 80, 0.4);
+}
+
+.volume-percentage {
+  position: absolute;
+  top: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #4CAF50;
+  color: white;
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 20px;
+  font-weight: bold;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.volume-percentage::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 5px solid #4CAF50;
+}
+
+/* إخفاء تحكمات الفيديو الافتراضية */
+.story-video::-webkit-media-controls {
+  display: none !important;
+}
+
+/* ====== مؤشرات التنقل الجانبية ====== */
+.story-viewer-overlay::before,
+.story-viewer-overlay::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 25%;
+  z-index: 10;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+.story-viewer-overlay:hover::before {
+  content: '←';
+  left: 0;
+  background: linear-gradient(to right, rgba(0,0,0,0.4), transparent);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  color: white;
+  font-size: 40px;
+  padding-left: 20px;
+  opacity: 0.5;
+}
+
+.story-viewer-overlay:hover::after {
+  content: '→';
+  right: 0;
+  background: linear-gradient(to left, rgba(0,0,0,0.4), transparent);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  color: white;
+  font-size: 40px;
+  padding-right: 20px;
+  opacity: 0.5;
+}
+
+/* ====== شاشات صغيرة ====== */
+@media (max-width: 480px) {
+  .story-viewer-container {
+    max-width: 100%;
+    height: 100%;
+    border-radius: 0;
+  }
+  
+  .story-video-controls {
+    padding: 15px;
+  }
+  
+  .controls-row {
+    gap: 15px;
+  }
+  
+  .video-control-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+  }
+  
+  .volume-slider-container {
+    min-width: 100px;
+  }
+  
+  .volume-slider {
+    width: 80px;
+  }
+}

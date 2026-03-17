@@ -1,0 +1,635 @@
+/* src/pages/Nasheeds.css - النسخة النهائية */
+
+.nasheeds-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0b3b2c, #1a5e48);
+    padding: 20px;
+    direction: rtl;
+    font-family: 'Cairo', sans-serif;
+}
+
+.nasheeds-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* ===== الهيدر ===== */
+.nasheeds-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: white;
+    padding: 15px 25px;
+    border-radius: 50px;
+    margin-bottom: 30px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    border: 2px solid #d4af37;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.nasheeds-header h1 {
+    color: #0b3b2c;
+    font-size: 1.5rem;
+    margin: 0;
+    font-weight: 700;
+}
+
+.back-btn {
+    padding: 8px 20px;
+    border: none;
+    border-radius: 25px;
+    background: #d4af37;
+    color: #0b3b2c;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.3s;
+}
+
+.back-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+}
+
+/* ===== زر التبديل بين الأناشيد والقرآن ===== */
+.mode-toggle {
+    padding: 8px 18px;
+    border: 2px solid #d4af37;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #0b3b2c, #1a5e48);
+    color: white;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.mode-toggle:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+}
+
+/* ===== المشغل الرئيسي ===== */
+.main-player {
+    background: white;
+    border-radius: 25px;
+    padding: 30px;
+    margin-bottom: 30px;
+    border: 2px solid #d4af37;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.player-art {
+    margin-bottom: 20px;
+}
+
+.music-icon {
+    font-size: 4rem;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.music-icon.playing {
+    animation: spin 3s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.player-info h2 {
+    color: #0b3b2c;
+    font-size: 1.8rem;
+    margin-bottom: 5px;
+    font-weight: 700;
+}
+
+.player-info p {
+    color: #d4af37;
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+}
+
+/* ===== شريط التقدم ===== */
+.progress-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0;
+    padding: 0 10px;
+}
+
+.time-current,
+.time-total {
+    color: #0b3b2c;
+    font-size: 0.9rem;
+    font-family: monospace;
+    min-width: 45px;
+    text-align: center;
+    font-weight: 600;
+}
+
+.progress-bar {
+    flex: 1;
+    height: 6px;
+    -webkit-appearance: none;
+    background: linear-gradient(90deg, #d4af37, #b8860b);
+    border-radius: 10px;
+    outline: none;
+    cursor: pointer;
+}
+
+.progress-bar::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    background: #d4af37;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.progress-bar::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+    background: #b8860b;
+}
+
+/* ===== أزرار التحكم - زر التشغيل في المنتصف ===== */
+.player-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+
+.control-btn {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: 2px solid #d4af37;
+    background: white;
+    color: #0b3b2c;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.control-btn:hover {
+    background: #d4af37;
+    color: white;
+    transform: scale(1.1);
+}
+
+/* زر التشغيل - في المنتصف */
+.play-btn {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: #d4af37;
+    color: white;
+    font-size: 1.8rem;
+    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+}
+
+.play-btn.playing {
+    animation: pulseBtn 2s infinite;
+}
+
+@keyframes pulseBtn {
+    0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7); }
+    70% { box-shadow: 0 0 0 15px rgba(212, 175, 55, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+}
+
+/* ===== أزرار التكرار والعشوائية ===== */
+.shuffle-btn.active,
+.loop-btn.active {
+    background: #d4af37;
+    color: white;
+    border-color: #b8860b;
+}
+
+.shuffle-btn.active:hover,
+.loop-btn.active:hover {
+    background: #b8860b;
+}
+
+/* ===== التحكم في الصوت ===== */
+.volume-control {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #f8f9fa;
+    padding: 12px 20px;
+    border-radius: 30px;
+    border: 2px solid #d4af37;
+    margin-top: 15px;
+    width: 100%;
+}
+
+.volume-icon {
+    font-size: 1.3rem;
+    color: #d4af37;
+}
+
+.volume-slider {
+    flex: 1;
+    height: 6px;
+    -webkit-appearance: none;
+    background: linear-gradient(90deg, #d4af37, #b8860b);
+    border-radius: 10px;
+    outline: none;
+    cursor: pointer;
+}
+
+.volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    background: #d4af37;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.volume-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+    background: #b8860b;
+}
+
+.volume-value {
+    color: #0b3b2c;
+    font-weight: 600;
+    font-size: 0.95rem;
+    min-width: 45px;
+    text-align: left;
+}
+
+/* ===== قائمة الأناشيد/السور ===== */
+.nasheeds-list {
+    background: white;
+    border-radius: 25px;
+    padding: 25px;
+    border: 2px solid #d4af37;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.nasheeds-list h3 {
+    color: #0b3b2c;
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: 700;
+}
+
+.nasheed-item {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+    transition: all 0.3s;
+    border-radius: 10px;
+}
+
+.nasheed-item:hover {
+    background: rgba(212, 175, 55, 0.05);
+    transform: translateX(-5px);
+}
+
+.nasheed-item.active {
+    background: rgba(212, 175, 55, 0.1);
+    border-right: 4px solid #d4af37;
+}
+
+.item-number {
+    width: 40px;
+    height: 40px;
+    background: #d4af37;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    margin-left: 15px;
+    flex-shrink: 0;
+}
+
+.item-info {
+    flex: 1;
+}
+
+.item-name {
+    color: #0b3b2c;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.item-artist {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.item-duration {
+    color: #d4af37;
+    font-weight: 600;
+    margin: 0 15px;
+    min-width: 50px;
+    text-align: center;
+}
+
+.now-playing,
+.loop-indicator {
+    margin-right: 8px;
+    font-size: 1rem;
+}
+
+.now-playing {
+    color: #27ae60;
+    animation: pulse 1s infinite;
+}
+
+.loop-indicator {
+    color: #3498db;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+    .nasheeds-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .nasheeds-header h1 {
+        font-size: 1.3rem;
+    }
+
+    .mode-toggle {
+        width: 100%;
+    }
+
+    .player-info h2 {
+        font-size: 1.5rem;
+    }
+
+    .player-controls {
+        gap: 12px;
+    }
+
+    .control-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+
+    .play-btn {
+        width: 55px;
+        height: 55px;
+        font-size: 1.5rem;
+    }
+
+    .volume-control {
+        padding: 10px 15px;
+    }
+
+    .nasheed-item {
+        flex-wrap: wrap;
+    }
+
+    .item-number {
+        margin-bottom: 5px;
+    }
+}
+
+@media (max-width: 480px) {
+    .nasheeds-page {
+        padding: 10px;
+    }
+
+    .nasheeds-header h1 {
+        font-size: 1.2rem;
+    }
+
+    .back-btn {
+        width: 100%;
+    }
+
+    .player-info h2 {
+        font-size: 1.3rem;
+    }
+
+    .player-controls {
+        gap: 8px;
+    }
+
+    .control-btn {
+        width: 38px;
+        height: 38px;
+        font-size: 0.95rem;
+    }
+
+    .play-btn {
+        width: 48px;
+        height: 48px;
+        font-size: 1.3rem;
+    }
+
+    .progress-container {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .progress-bar {
+        width: 100%;
+        order: 1;
+    }
+
+    .time-current {
+        order: 0;
+    }
+
+    .time-total {
+        order: 2;
+    }
+
+    .volume-control {
+        flex-wrap: wrap;
+    }
+
+    .volume-slider {
+        width: 100%;
+    }
+
+    .volume-value {
+        width: 100%;
+        text-align: center;
+    }
+
+    .nasheed-item {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .item-number {
+        margin-left: 0;
+        margin-bottom: 10px;
+    }
+
+    .item-info {
+        width: 100%;
+        margin-bottom: 5px;
+    }
+
+    .item-duration {
+        margin: 5px 0;
+    }
+
+    .now-playing,
+    .loop-indicator {
+        margin: 5px 0 0;
+    }
+}
+
+/* ===== Dark Mode ===== */
+body.dark-mode .nasheeds-header,
+body.dark-mode .main-player,
+body.dark-mode .nasheeds-list {
+    background: #2c3e50;
+}
+
+body.dark-mode .nasheeds-header h1 {
+    color: #d4af37;
+}
+
+body.dark-mode .player-info h2 {
+    color: #ecf0f1;
+}
+
+body.dark-mode .player-info p {
+    color: #bdc3c7;
+}
+
+body.dark-mode .time-current,
+body.dark-mode .time-total {
+    color: #ecf0f1;
+}
+
+body.dark-mode .control-btn {
+    background: #34495e;
+    color: #ecf0f1;
+    border-color: #d4af37;
+}
+
+body.dark-mode .control-btn:hover {
+    background: #d4af37;
+    color: #2c3e50;
+}
+
+body.dark-mode .play-btn {
+    background: #d4af37;
+    color: #2c3e50;
+}
+
+body.dark-mode .volume-control {
+    background: #34495e;
+}
+
+body.dark-mode .volume-icon,
+body.dark-mode .volume-value {
+    color: #ecf0f1;
+}
+
+body.dark-mode .nasheeds-list h3 {
+    color: #d4af37;
+}
+
+body.dark-mode .nasheed-item {
+    border-bottom-color: #d4af37;
+}
+
+body.dark-mode .item-name {
+    color: #ecf0f1;
+}
+
+body.dark-mode .item-artist {
+    color: #bdc3c7;
+}
+
+body.dark-mode .shuffle-btn.active,
+body.dark-mode .loop-btn.active {
+    background: #d4af37;
+    color: #2c3e50;
+}
+
+body.dark-mode .progress-bar {
+    background: linear-gradient(90deg, #d4af37, #b8860b);
+}
+
+body.dark-mode .progress-bar::-webkit-slider-thumb {
+    background: #d4af37;
+    border-color: white;
+}
+/* src/pages/Nasheeds.css - تعديل زر التشغيل */
+
+/* زر التشغيل - في المنتصف مع مثلث */
+.play-btn {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: #d4af37;
+    color: white;
+    font-size: 1.8rem;
+    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+/* المثلث (حالة التشغيل) */
+.play-btn .play-icon {
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 12px 0 12px 20px;
+    border-color: transparent transparent transparent white;
+    display: inline-block;
+    margin-left: 5px;
+}
+
+/* زر الإيقاف (حالة التشغيل) */
+.play-btn.playing .pause-icon {
+    width: 18px;
+    height: 22px;
+    display: flex;
+    justify-content: space-between;
+    gap: 4px;
+}
+
+.play-btn.playing .pause-icon span {
+    width: 5px;
+    height: 100%;
+    background: white;
+    border-radius: 2px;
+    display: inline-block;
+}
+
+/* للتوافق مع الرموز القديمة */
+.play-btn .emoji-icon {
+    display: none;
+}   

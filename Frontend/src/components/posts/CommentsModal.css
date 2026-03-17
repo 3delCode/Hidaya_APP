@@ -1,0 +1,619 @@
+/* ===== CommentsModal.css - النسخة النهائية المضبوطة ===== */
+
+/* ===== زر التعليق المميز ===== */
+.comment-trigger-btn {
+    position: relative;
+    overflow: hidden;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 6px 12px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #666;
+    transition: all 0.3s;
+    font-size: 0.9rem;
+}
+
+.comment-trigger-btn::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: #d4af37;
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.comment-trigger-btn:hover::after {
+    transform: scaleX(1);
+}
+
+.comment-trigger-btn:hover {
+    color: #d4af37;
+}
+
+/* ===== نافذة التعليقات المنبثقة ===== */
+.comments-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.3s ease;
+}
+
+.comments-modal {
+    background: white;
+    width: 90%;
+    max-width: 600px;
+    max-height: 80vh;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    animation: slideUp 0.3s ease;
+    direction: rtl;
+    font-family: 'Cairo', sans-serif;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===== رأس النافذة ===== */
+.comments-modal-header {
+    padding: 18px 22px;
+    background: linear-gradient(135deg, #0b3b2c, #1a5e48);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid #d4af37;
+}
+
+.comments-modal-header h3 {
+    margin: 0;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.comments-modal-header h3 span {
+    background: #d4af37;
+    color: #0b3b2c;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.close-modal-btn {
+    background: rgba(255, 255, 255, 0.15);
+    border: none;
+    color: white;
+    font-size: 1.6rem;
+    cursor: pointer;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.close-modal-btn:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: rotate(90deg);
+}
+
+/* ===== محتوى النافذة ===== */
+.comments-modal-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 18px 20px;
+    background: #f8f9fa;
+}
+
+/* ===== حالات التحميل والفارغة ===== */
+.loading-state {
+    text-align: center;
+    padding: 40px 15px;
+}
+
+.loading-state .spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid #e0e0e0;
+    border-top: 3px solid #d4af37;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 10px;
+}
+
+.loading-state p {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 50px 15px;
+}
+
+.empty-state .empty-icon {
+    font-size: 3.5rem;
+    margin-bottom: 10px;
+    opacity: 0.5;
+}
+
+.empty-state h4 {
+    color: #333;
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+.empty-state p {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+/* ===== قائمة التعليقات ===== */
+.comments-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+/* تعليق فردي */
+.single-comment {
+    background: white;
+    border-radius: 16px;
+    padding: 15px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    border: 1px solid #e9ecef;
+    transition: all 0.2s;
+}
+
+.single-comment:hover {
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    transform: translateX(-2px);
+    border-color: #d4af37;
+}
+
+/* رأس التعليق */
+.comment-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.comment-avatar {
+    width: 38px !important;
+    height: 38px !important;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid #d4af37;
+    flex-shrink: 0;
+}
+
+.comment-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.comment-avatar-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #4CAF50, #45a049);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+.comment-author-info {
+    flex: 1;
+}
+
+.comment-author-name {
+    color: #333;
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 2px;
+}
+
+.comment-time {
+    color: #888;
+    font-size: 0.75rem;
+}
+
+/* نص التعليق */
+.comment-text {
+    color: #444;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 10px;
+    padding-right: 48px;
+    word-wrap: break-word;
+}
+
+/* أزرار التفاعل مع التعليق */
+.comment-actions {
+    display: flex;
+    gap: 12px;
+    padding-right: 48px;
+}
+
+.comment-action {
+    background: none;
+    border: none;
+    color: #777;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    border-radius: 20px;
+}
+
+.comment-action:hover {
+    background: #f0f0f0;
+    color: #d4af37;
+}
+
+.comment-action.like:hover {
+    color: #e74c3c;
+}
+
+.comment-action .action-icon {
+    font-size: 0.85rem;
+}
+
+/* ===== إضافة تعليق جديد ===== */
+.add-comment-section {
+    background: white;
+    border-radius: 16px;
+    padding: 18px;
+    border: 1px solid #e9ecef;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+}
+
+.add-comment-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.add-comment-avatar {
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid #d4af37;
+}
+
+.add-comment-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.add-comment-avatar-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #4CAF50, #45a049);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.add-comment-header span {
+    color: #333;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.add-comment-input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #e9ecef;
+    border-radius: 14px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.9rem;
+    resize: vertical;
+    min-height: 70px;
+    margin-bottom: 12px;
+    transition: all 0.2s;
+    background: #f8f9fa;
+}
+
+.add-comment-input:focus {
+    outline: none;
+    border-color: #d4af37;
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+    background: white;
+}
+
+.add-comment-input::placeholder {
+    color: #aaa;
+    font-size: 0.85rem;
+}
+
+.add-comment-submit {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #0b3b2c, #1a5e48);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.add-comment-submit:hover:not(:disabled) {
+    background: linear-gradient(135deg, #1a5e48, #0b3b2c);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 15px rgba(11, 59, 44, 0.2);
+}
+
+.add-comment-submit:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.add-comment-submit svg,
+.add-comment-submit .spinner-small {
+    width: 16px;
+    height: 16px;
+}
+
+/* ===== أنيميشن ===== */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.spinner-small {
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top: 2px solid white;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    display: inline-block;
+    margin-left: 5px;
+}
+
+/* ===== Dark Mode ===== */
+html.dark-mode .comments-modal {
+    background: #1e293b;
+}
+
+html.dark-mode .comments-modal-content {
+    background: #0f172a;
+}
+
+html.dark-mode .single-comment {
+    background: #1e293b;
+    border-color: #334155;
+}
+
+html.dark-mode .comment-author-name {
+    color: #e2e8f0;
+}
+
+html.dark-mode .comment-time {
+    color: #64748b;
+}
+
+html.dark-mode .comment-text {
+    color: #cbd5e1;
+}
+
+html.dark-mode .comment-action {
+    color: #94a3b8;
+}
+
+html.dark-mode .comment-action:hover {
+    background: #334155;
+}
+
+html.dark-mode .add-comment-section {
+    background: #1e293b;
+    border-color: #334155;
+}
+
+html.dark-mode .add-comment-header span {
+    color: #e2e8f0;
+}
+
+html.dark-mode .add-comment-input {
+    background: #0f172a;
+    border-color: #334155;
+    color: #e2e8f0;
+}
+
+html.dark-mode .add-comment-input:focus {
+    background: #1e293b;
+    border-color: #d4af37;
+}
+
+html.dark-mode .add-comment-input::placeholder {
+    color: #64748b;
+}
+
+html.dark-mode .empty-state h4 {
+    color: #e2e8f0;
+}
+
+html.dark-mode .empty-state p {
+    color: #94a3b8;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+    .comments-modal {
+        width: 95%;
+        max-height: 85vh;
+    }
+    
+    .comments-modal-header {
+        padding: 15px 18px;
+    }
+    
+    .comments-modal-header h3 {
+        font-size: 1.2rem;
+    }
+    
+    .comments-modal-header h3 span {
+        font-size: 0.85rem;
+        padding: 2px 8px;
+    }
+    
+    .close-modal-btn {
+        width: 35px;
+        height: 35px;
+        font-size: 1.4rem;
+    }
+    
+    .comments-modal-content {
+        padding: 15px;
+    }
+    
+    .single-comment {
+        padding: 12px;
+    }
+    
+    .comment-avatar {
+        width: 34px !important;
+        height: 34px !important;
+    }
+    
+    .comment-author-name {
+        font-size: 0.95rem;
+    }
+    
+    .comment-time {
+        font-size: 0.7rem;
+    }
+    
+    .comment-text {
+        font-size: 0.85rem;
+        padding-right: 44px;
+    }
+    
+    .comment-actions {
+        padding-right: 44px;
+        gap: 10px;
+    }
+    
+    .comment-action {
+        font-size: 0.75rem;
+        padding: 2px 6px;
+    }
+    
+    .add-comment-avatar {
+        width: 32px !important;
+        height: 32px !important;
+    }
+    
+    .add-comment-header span {
+        font-size: 0.9rem;
+    }
+    
+    .add-comment-input {
+        padding: 10px 12px;
+        font-size: 0.85rem;
+        min-height: 60px;
+    }
+    
+    .add-comment-submit {
+        padding: 10px;
+        font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .comment-avatar {
+        width: 30px !important;
+        height: 30px !important;
+    }
+    
+    .comment-author-name {
+        font-size: 0.9rem;
+    }
+    
+    .comment-text {
+        font-size: 0.8rem;
+        padding-right: 40px;
+    }
+    
+    .comment-actions {
+        padding-right: 40px;
+    }
+    
+    .add-comment-avatar {
+        width: 28px !important;
+        height: 28px !important;
+    }
+    
+    .add-comment-header span {
+        font-size: 0.85rem;
+    }
+    
+    .add-comment-input {
+        font-size: 0.8rem;
+        padding: 8px 10px;
+    }
+    
+    .add-comment-submit {
+        font-size: 0.9rem;
+        padding: 8px;
+    }
+}

@@ -1,0 +1,490 @@
+/* src/components/admin/ReportsManager.css */
+
+.reports-manager {
+  background: white;
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+}
+
+.reports-manager.dark {
+  background: #2c3e50;
+  color: #ecf0f1;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* ===== الهيدر ===== */
+.reports-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.reports-header h2 {
+  margin: 0;
+  font-size: 1.8rem;
+  background: linear-gradient(135deg, #f44336 0%, #ff6b6b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.dark .reports-header h2 {
+  background: linear-gradient(135deg, #ff6b6b 0%, #f44336 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.header-stats {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.stat-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 15px;
+  background: #f8f9fa;
+  border-radius: 30px;
+  font-size: 0.95rem;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.dark .stat-badge {
+  background: #34495e;
+}
+
+.stat-label {
+  color: #6c757d;
+  font-weight: 500;
+}
+
+.dark .stat-label {
+  color: #bdc3c7;
+}
+
+.stat-value {
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+}
+
+.stat-value.pending {
+  background: rgba(241, 196, 15, 0.15);
+  color: #f39c12;
+}
+
+.stat-value.resolved {
+  background: rgba(46, 204, 113, 0.15);
+  color: #27ae60;
+}
+
+.stat-value.total {
+  background: rgba(52, 152, 219, 0.15);
+  color: #2980b9;
+}
+
+/* ===== عناصر التحكم ===== */
+.reports-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.search-box {
+  flex: 1;
+  min-width: 250px;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 10px 15px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  transition: all 0.3s;
+}
+
+.dark .search-box input {
+  background: #34495e;
+  border-color: #4a5a6e;
+  color: white;
+}
+
+.search-box input:focus {
+  outline: none;
+  border-color: #f44336;
+  box-shadow: 0 0 0 3px rgba(244, 67, 54, 0.1);
+}
+
+.filter-buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.filter-buttons button {
+  padding: 8px 16px;
+  border: 2px solid #e0e0e0;
+  background: white;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 0.9rem;
+}
+
+.dark .filter-buttons button {
+  background: #34495e;
+  border-color: #4a5a6e;
+  color: white;
+}
+
+.filter-buttons button:hover {
+  border-color: #f44336;
+}
+
+.filter-buttons button.active {
+  background: #f44336;
+  color: white;
+  border-color: #f44336;
+}
+
+.refresh-btn {
+  padding: 8px 16px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 0.9rem;
+}
+
+.refresh-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+/* ===== الجدول ===== */
+.reports-table-container {
+  overflow-x: auto;
+  margin-bottom: 25px;
+  border-radius: 12px;
+  border: 1px solid #e0e0e0;
+}
+
+.dark .reports-table-container {
+  border-color: #4a5a6e;
+}
+
+.reports-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  min-width: 1000px;
+}
+
+.reports-table th {
+  background: #f8f9fa;
+  padding: 15px;
+  text-align: center;
+  font-weight: 600;
+  color: #2c3e50;
+  border-bottom: 2px solid #f44336;
+}
+
+.dark .reports-table th {
+  background: #34495e;
+  color: white;
+  border-bottom-color: #f44336;
+}
+
+.reports-table td {
+  padding: 12px;
+  text-align: center;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.dark .reports-table td {
+  border-bottom-color: #4a5a6e;
+  color: #ecf0f1;
+}
+
+.reports-table tbody tr {
+  transition: all 0.3s;
+}
+
+.reports-table tbody tr:hover {
+  background: #f8f9fa;
+}
+
+.dark .reports-table tbody tr:hover {
+  background: #3a4a5a;
+}
+
+.reports-table .pending-row {
+  background: rgba(241, 196, 15, 0.05);
+}
+
+.dark .reports-table .pending-row {
+  background: rgba(241, 196, 15, 0.1);
+}
+
+/* ===== شارات ===== */
+.reason-badge {
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  background: #e0e0e0;
+  color: #2c3e50;
+}
+
+.dark .reason-badge {
+  background: #4a5a6e;
+  color: white;
+}
+
+.post-cell {
+  max-width: 200px;
+}
+
+.post-preview {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  justify-content: center;
+}
+
+.view-post-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  opacity: 0.6;
+  transition: all 0.3s;
+}
+
+.view-post-btn:hover {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.status-badge {
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.status-badge.pending {
+  background: rgba(241, 196, 15, 0.15);
+  color: #f39c12;
+}
+
+.status-badge.resolved {
+  background: rgba(46, 204, 113, 0.15);
+  color: #27ae60;
+}
+
+/* ===== أزرار الإجراءات ===== */
+.actions-cell {
+  display: flex;
+  gap: 5px;
+  justify-content: center;
+}
+
+.actions-cell button {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+}
+
+.view-btn {
+  background: #2196f3;
+  color: white;
+}
+
+.view-btn:hover {
+  background: #1976d2;
+  transform: scale(1.1);
+}
+
+.resolve-btn {
+  background: #4caf50;
+  color: white;
+}
+
+.resolve-btn:hover {
+  background: #45a049;
+  transform: scale(1.1);
+}
+
+.delete-btn {
+  background: #f44336;
+  color: white;
+}
+
+.delete-btn:hover {
+  background: #d32f2f;
+  transform: scale(1.1);
+}
+
+/* ===== الملخص ===== */
+.reports-summary {
+  margin-top: 25px;
+  padding: 20px;
+  background: #f8f9fa;
+  border-radius: 15px;
+}
+
+.dark .reports-summary {
+  background: #34495e;
+}
+
+.reports-summary h4 {
+  margin: 0 0 20px 0;
+  color: #2c3e50;
+  font-size: 1.2rem;
+}
+
+.dark .reports-summary h4 {
+  color: white;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+}
+
+.summary-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s;
+}
+
+.dark .summary-card {
+  background: #2c3e50;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.summary-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.summary-card.pending .summary-icon {
+  background: rgba(241, 196, 15, 0.1);
+  color: #f39c12;
+}
+
+.summary-card.resolved .summary-icon {
+  background: rgba(46, 204, 113, 0.1);
+  color: #27ae60;
+}
+
+.summary-card.total .summary-icon {
+  background: rgba(52, 152, 219, 0.1);
+  color: #2980b9;
+}
+
+.summary-card.rate .summary-icon {
+  background: rgba(155, 89, 182, 0.1);
+  color: #9b59b6;
+}
+
+.summary-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+
+.summary-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.summary-label {
+  font-size: 0.85rem;
+  color: #6c757d;
+}
+
+.dark .summary-label {
+  color: #bdc3c7;
+}
+
+.summary-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #2c3e50;
+}
+
+.dark .summary-value {
+  color: white;
+}
+
+/* ===== حالات التحميل ===== */
+.reports-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+}
+
+.no-data {
+  padding: 40px !important;
+  text-align: center;
+  color: #999;
+  font-size: 1rem;
+}
+
+@media (max-width: 768px) {
+  .reports-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .reports-controls {
+    flex-direction: column;
+  }
+
+  .filter-buttons {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .actions-cell {
+    flex-direction: column;
+  }
+
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+}

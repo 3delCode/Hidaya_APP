@@ -1,0 +1,764 @@
+/* src/components/posts/PostCard.css */
+
+.post-card {
+  background: white;
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e5e7eb;
+  transition: all 0.3s ease;
+  font-family: 'Cairo', sans-serif;
+}
+
+.post-card:hover {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+  transform: translateY(-2px);
+}
+
+/* ===== Header ===== */
+.post-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.post-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ✅ صورة المستخدم - مقاس ثابت ومناسب */
+.user-avatar {
+  width: 45px !important;
+  height: 45px !important;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid #d4af37;
+  flex-shrink: 0;
+}
+
+.user-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatar-placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #4CAF50, #45a049);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+.user-info h4 {
+  margin: 0;
+  color: #333;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.post-time {
+  color: #999;
+  font-size: 0.8rem;
+  display: block;
+  margin-top: 2px;
+}
+
+.post-menu {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: #999;
+  cursor: pointer;
+  padding: 0 5px;
+  transition: all 0.3s;
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.post-menu:hover {
+  background: #f0f0f0;
+  color: #dc3545;
+}
+
+/* ===== Content ===== */
+.post-content {
+  margin-bottom: 15px;
+}
+
+.post-content p {
+  color: #333;
+  line-height: 1.7;
+  margin-bottom: 15px;
+  white-space: pre-wrap;
+  font-size: 1rem;
+}
+
+.post-image {
+  border-radius: 12px;
+  overflow: hidden;
+  max-height: 400px;
+  border: 1px solid #e5e7eb;
+}
+
+.post-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ===== Stats ===== */
+.post-stats {
+  display: flex;
+  gap: 20px;
+  padding: 12px 0;
+  border-top: 1px solid #e5e7eb;
+  border-bottom: 1px solid #e5e7eb;
+  margin-bottom: 10px;
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.stat-icon {
+  font-size: 1.1rem;
+}
+
+/* ===== Actions ===== */
+.post-actions {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.action-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px;
+  background: none;
+  border: none;
+  border-radius: 8px;
+  color: #666;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-weight: 500;
+}
+
+.action-btn:hover {
+  background: #f8f9fa;
+  color: #d4af37;
+}
+
+.action-btn.liked {
+  color: #e74c3c;
+}
+
+.action-btn.liked .action-icon {
+  animation: heartPop 0.3s ease;
+}
+
+@keyframes heartPop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+.action-icon {
+  font-size: 1.2rem;
+}
+
+/* ===== Quick Comment ===== */
+.quick-comment {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.quick-comment-avatar {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid #d4af37;
+  flex-shrink: 0;
+}
+
+.quick-comment-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatar-placeholder-small {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #4CAF50, #45a049);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.quick-comment-input {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.quick-comment-input input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 20px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.9rem;
+  transition: all 0.3s;
+}
+
+.quick-comment-input input:focus {
+  outline: none;
+  border-color: #d4af37;
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+}
+
+.quick-comment-input input::placeholder {
+  color: #999;
+}
+
+.quick-comment-submit {
+  padding: 8px 15px;
+  background: #d4af37;
+  color: #0b3b2c;
+  border: none;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  white-space: nowrap;
+}
+
+.quick-comment-submit:hover {
+  background: #f1c40f;
+  transform: translateY(-2px);
+}
+
+/* ===== Dark Mode ===== */
+html.dark-mode .post-card {
+  background: #2c3e50;
+  border-color: #4a5568;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+}
+
+html.dark-mode .user-info h4 {
+  color: #ecf0f1;
+}
+
+html.dark-mode .post-time {
+  color: #bdc3c7;
+}
+
+html.dark-mode .post-content p {
+  color: #ecf0f1;
+}
+
+html.dark-mode .post-stats {
+  border-color: #4a5568;
+}
+
+html.dark-mode .stat {
+  color: #bdc3c7;
+}
+
+html.dark-mode .action-btn {
+  color: #bdc3c7;
+}
+
+html.dark-mode .action-btn:hover {
+  background: #34495e;
+  color: #d4af37;
+}
+
+html.dark-mode .post-menu:hover {
+  background: #34495e;
+}
+
+html.dark-mode .quick-comment {
+  border-color: #4a5568;
+}
+
+html.dark-mode .quick-comment-input input {
+  background: #34495e;
+  border-color: #4a5568;
+  color: #ecf0f1;
+}
+
+html.dark-mode .quick-comment-input input::placeholder {
+  color: #95a5a6;
+}
+
+html.dark-mode .avatar-placeholder,
+html.dark-mode .avatar-placeholder-small {
+  background: #d4af37;
+  color: #2c3e50;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .post-card {
+    padding: 15px;
+  }
+
+  .user-avatar {
+    width: 40px !important;
+    height: 40px !important;
+  }
+
+  .quick-comment-avatar {
+    width: 30px;
+    height: 30px;
+  }
+
+  .post-actions {
+    gap: 5px;
+  }
+
+  .action-btn {
+    padding: 8px 5px;
+    font-size: 0.85rem;
+  }
+
+  .action-icon {
+    font-size: 1rem;
+  }
+
+  .quick-comment-input input {
+    padding: 6px 10px;
+    font-size: 0.85rem;
+  }
+
+  .quick-comment-submit {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .post-stats {
+    gap: 15px;
+  }
+
+  .stat {
+    font-size: 0.8rem;
+  }
+
+  .post-actions {
+    flex-wrap: wrap;
+  }
+
+  .action-btn {
+    flex: 1 0 auto;
+    min-width: 80px;
+  }
+
+  .quick-comment {
+    flex-wrap: wrap;
+  }
+
+  .quick-comment-avatar {
+    display: none;
+  }
+
+  .quick-comment-input {
+    width: 100%;
+  }
+}
+
+/* ===== Print ===== */
+@media print {
+  .post-card {
+    box-shadow: none;
+    border: 1px solid #000;
+  }
+
+  .post-actions,
+  .quick-comment,
+  .post-menu {
+    display: none;
+  }
+}
+/* src/components/posts/PostCard.css */
+
+/* ✅ حاوية الفيديو - نفس فكرة الصورة */
+.post-video-container {
+  position: relative;
+  width: 100%;
+  margin: 15px 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f5f5f5; /* خلفية فاتحة زي الصورة */
+  text-align: center; /* لتوسيط الفيديو */
+  
+  /* ✅ ارتفاع يتناسب مع المحتوى */
+  min-height: 200px;
+  max-height: 500px;
+}
+
+/* ✅ مشغل الفيديو - يظهر بحجمه الطبيعي بدون قص */
+.post-video {
+  max-width: 100%;
+  max-height: 500px;
+  display: inline-block; /* يجعل الحجم يتناسب مع المحتوى */
+  object-fit: contain; /* المفتاح السحري - يحافظ على الأبعاد بدون قص */
+  border-radius: 12px;
+  background: #000;
+  margin: 0 auto; /* للتوسيط */
+}
+
+/* ✅ الصورة - نفس التنسيق بالضبط */
+.post-image {
+  width: 100%;
+  text-align: center;
+  margin: 15px 0;
+  background: #f5f5f5;
+  border-radius: 12px;
+  min-height: 200px;
+  max-height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.post-image img {
+  max-width: 100%;
+  max-height: 500px;
+  object-fit: contain; /* زي الفيديو بالضبط */
+  border-radius: 12px;
+  display: inline-block;
+}
+
+/* ✅ للفيديوهات العمودية (تكون أطول) */
+.post-video-container.portrait .post-video {
+  max-height: 600px;
+}
+
+.post-image.portrait img {
+  max-height: 600px;
+}
+
+/* ✅ للشاشات الصغيرة */
+@media (max-width: 768px) {
+  .post-video,
+  .post-image img {
+    max-height: 400px;
+  }
+  
+  .post-video-container.portrait .post-video,
+  .post-image.portrait img {
+    max-height: 500px;
+  }
+}
+
+/* ✅ باقي التنسيقات (الأزرار) - زي ما هي */
+.video-mute-btn,
+.video-fullscreen-btn {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.3s ease;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  font-size: 18px;
+  backdrop-filter: blur(4px);
+}
+
+.video-mute-btn {
+  bottom: 15px;
+  left: 15px;
+}
+
+.video-fullscreen-btn {
+  top: 15px;
+  left: 15px;
+}
+
+.video-mute-btn:hover,
+.video-fullscreen-btn:hover {
+  background: #d4af37;
+  transform: scale(1.1);
+}
+
+.video-duration-badge {
+  position: absolute;
+  bottom: 15px;
+  right: 15px;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.95), rgba(180, 140, 40, 0.95));
+  color: white;
+  padding: 6px 14px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: bold;
+  z-index: 10;
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.video-size-badge {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: rgba(0, 0, 0, 0.8);
+  color: #d4af37;
+  padding: 6px 14px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 500;
+  z-index: 10;
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.video-progress-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #d4af37, #f5d742);
+  transition: width 0.2s ease;
+  z-index: 15;
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+}
+/* في PostCard.css - نفس التنسيق للاتساق */
+
+.post-video-container,
+.post-image {
+  width: 100%;
+  margin: 15px 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f5f5f5;
+  min-height: 200px;
+  max-height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.post-video,
+.post-image img {
+  max-width: 100%;
+  max-height: 400px;
+  object-fit: contain;
+  border-radius: 12px;
+  display: block;
+}
+
+/* للفيديوهات العمودية */
+.post-video-container.portrait,
+.post-image.portrait {
+  max-height: 500px;
+}
+
+.post-video-container.portrait .post-video,
+.post-image.portrait img {
+  max-height: 500px;
+}
+
+/* ===== خط التمرير الديناميكي تحت المنشورات ===== */
+.post-scroll-divider {
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #d4af37, #1abc9c, #d4af37, transparent);
+    margin: 10px 0 5px;
+    border-radius: 3px;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    box-shadow: 0 2px 8px rgba(212, 175, 55, 0.3);
+}
+
+.post-scroll-divider.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.post-scroll-divider.hidden {
+    opacity: 0;
+    transform: translateY(-10px);
+}
+
+/* للشاشات الصغيرة */
+@media (max-width: 768px) {
+    .post-scroll-divider {
+        height: 2px;
+        margin: 8px 0 3px;
+    }
+}
+/* ===== تنسيق الصور في المنشورات ===== */
+.post-image {
+  width: 100%;
+  max-height: 500px;
+  border-radius: 15px;
+  overflow: hidden;
+  margin: 15px 0;
+  background: #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.post-image img {
+  width: 100%;
+  height: auto;
+  max-height: 500px;
+  object-fit: contain; /* ✅ الحل السحري - يحافظ على أبعاد الصورة */
+  border-radius: 12px;
+  display: block;
+  background: #f8f9fa;
+}
+
+/* ===== تنسيق الفيديو ===== */
+.post-video-container {
+  width: 100%;
+  max-height: 500px;
+  border-radius: 15px;
+  overflow: hidden;
+  margin: 15px 0;
+  position: relative;
+  background: #000;
+}
+
+.post-video {
+  width: 100%;
+  height: auto;
+  max-height: 500px;
+  object-fit: contain; /* ✅ للفيديو كمان */
+}
+
+/* ===== الوضع الليلي ===== */
+.dark-mode .post-image {
+  background: #1e293b;
+}
+
+.dark-mode .post-image img {
+  background: #0f172a;
+}
+/* زر الحفظ */
+.action-btn.saved {
+  background: #d4af37;
+  color: #1a3b32;
+}
+
+.action-btn.saved:hover {
+  background: #e6c45e;
+  color: #1a3b32;
+}
+
+/* تحسين شكل الأزرار */
+.post-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.dark-mode .post-actions {
+  border-top-color: #334155;
+}
+
+.action-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: #f8f9fa;
+  border: 1px solid #e2e8f0;
+  border-radius: 30px;
+  color: #1a3b32;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.dark-mode .action-btn {
+  background: #0f172a;
+  border-color: #334155;
+  color: #e2e8f0;
+}
+
+.action-btn:hover {
+  background: #d4af37;
+  border-color: #d4af37;
+  color: #1a3b32;
+  transform: translateY(-2px);
+}
+
+.action-btn.liked {
+  background: #fee2e2;
+  border-color: #ef4444;
+  color: #ef4444;
+}
+
+.action-btn.liked:hover {
+  background: #ef4444;
+  color: white;
+}
+
+.action-btn.saved {
+  background: #fef9c3;
+  border-color: #d4af37;
+  color: #1a3b32;
+}
+
+.action-btn.saved:hover {
+  background: #d4af37;
+  color: #1a3b32;
+}
+
+.action-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+}

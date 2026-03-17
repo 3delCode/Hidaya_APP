@@ -1,0 +1,615 @@
+/* Calendar.css */
+
+.calendar-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0b3b2c, #1a5e48);
+    padding: 20px;
+    direction: rtl;
+    font-family: 'Cairo', sans-serif;
+}
+
+.calendar-container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* ===== الهيدر ===== */
+.calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: white;
+    padding: 15px 25px;
+    border-radius: 50px;
+    margin-bottom: 30px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    border: 2px solid #d4af37;
+}
+
+.calendar-header h1 {
+    color: #0b3b2c;
+    font-size: 1.8rem;
+    margin: 0;
+}
+
+.calendar-header .back-btn {
+    padding: 10px 25px;
+    border: none;
+    border-radius: 25px;
+    background: #d4af37;
+    color: #0b3b2c;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.calendar-header .back-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* ===== بطاقة التاريخ ===== */
+.current-date-card {
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
+    margin-bottom: 30px;
+    border: 2px solid #d4af37;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.date-row {
+    display: flex;
+    align-items: center;
+    padding: 10px 0;
+    font-size: 1.1rem;
+}
+
+.date-row:first-child {
+    border-bottom: 1px solid #eee;
+}
+
+.date-row.hijri .label {
+    color: #d4af37;
+}
+
+.date-row .label {
+    min-width: 120px;
+    color: #0b3b2c;
+    font-weight: 600;
+}
+
+.date-row .value {
+    color: #333;
+    font-weight: 500;
+}
+
+/* ===== عناصر التحكم ===== */
+.calendar-controls {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.month-select,
+.year-select {
+    flex: 1;
+    padding: 12px 20px;
+    border: 2px solid #d4af37;
+    border-radius: 12px;
+    background: white;
+    font-family: 'Cairo', sans-serif;
+    font-size: 1rem;
+    color: #0b3b2c;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.month-select:hover,
+.year-select:hover {
+    border-color: #0b3b2c;
+}
+
+.month-select:focus,
+.year-select:focus {
+    outline: none;
+    border-color: #0b3b2c;
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+}
+
+/* ===== أيام الأسبوع ===== */
+.week-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+    margin-bottom: 10px;
+    padding: 10px;
+    background: rgba(212, 175, 55, 0.1);
+    border-radius: 15px;
+}
+
+.week-day {
+    text-align: center;
+    padding: 10px;
+    color: #0b3b2c;
+    font-weight: 600;
+}
+
+.week-day.friday {
+    color: #e74c3c;
+}
+
+/* ===== شبكة التقويم ===== */
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+    background: white;
+    padding: 15px;
+    border-radius: 20px;
+    border: 2px solid #d4af37;
+    margin-bottom: 30px;
+}
+
+.calendar-day {
+    min-height: 80px;
+    padding: 8px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: all 0.3s;
+}
+
+.calendar-day.empty {
+    background: transparent;
+}
+
+.calendar-day.today {
+    background: rgba(212, 175, 55, 0.2);
+    border: 2px solid #d4af37;
+}
+
+.calendar-day.has-event {
+    background: rgba(46, 204, 113, 0.1);
+}
+
+.calendar-day.holiday {
+    background: rgba(231, 76, 60, 0.1);
+}
+
+.day-number {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #0b3b2c;
+    margin-bottom: 5px;
+}
+
+.event-name,
+.holiday-name {
+    font-size: 0.7rem;
+    text-align: center;
+    color: #27ae60;
+    font-weight: 600;
+}
+
+.holiday-name {
+    color: #e74c3c;
+}
+
+/* ===== قسم المناسبات ===== */
+.events-section {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    border: 2px solid #d4af37;
+}
+
+.events-section h3 {
+    color: #0b3b2c;
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.events-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 15px;
+}
+
+.event-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    background: #f8f9fa;
+    border-radius: 12px;
+    border-right: 4px solid #d4af37;
+    transition: all 0.3s;
+}
+
+.event-item:hover {
+    transform: translateX(-5px);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.event-month {
+    background: #d4af37;
+    color: white;
+    padding: 3px 8px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    min-width: 60px;
+    text-align: center;
+}
+
+.event-day {
+    background: #0b3b2c;
+    color: white;
+    padding: 3px 8px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    min-width: 40px;
+    text-align: center;
+}
+
+.event-name {
+    flex: 1;
+    color: #0b3b2c;
+    font-size: 0.95rem;
+}
+
+/* =====================================
+   📱 تحسينات الجوال - الموبايل
+   ===================================== */
+
+/* للتابلت والأجهزة المتوسطة */
+@media (max-width: 992px) {
+    .calendar-grid {
+        gap: 3px;
+        padding: 10px;
+    }
+    
+    .calendar-day {
+        min-height: 70px;
+        padding: 5px;
+    }
+}
+
+/* للجوال الكبير */
+@media (max-width: 768px) {
+    .calendar-page {
+        padding: 10px;
+    }
+
+    .calendar-header {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+        padding: 15px;
+        border-radius: 30px;
+    }
+
+    .calendar-header h1 {
+        font-size: 1.5rem;
+    }
+
+    .calendar-header .back-btn {
+        width: 100%;
+        padding: 12px;
+    }
+
+    .current-date-card {
+        padding: 15px;
+    }
+
+    .date-row {
+        font-size: 0.95rem;
+    }
+
+    .date-row .label {
+        min-width: 100px;
+    }
+
+    .calendar-controls {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .month-select,
+    .year-select {
+        width: 100%;
+        padding: 12px 15px;
+    }
+
+    .week-days {
+        padding: 8px 5px;
+        gap: 2px;
+    }
+
+    .week-day {
+        padding: 8px 5px;
+        font-size: 0.85rem;
+    }
+
+    .calendar-grid {
+        gap: 3px;
+        padding: 10px;
+    }
+
+    .calendar-day {
+        min-height: 60px;
+        padding: 4px;
+    }
+
+    .day-number {
+        font-size: 1rem;
+    }
+
+    .event-name,
+    .holiday-name {
+        font-size: 0.55rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100%;
+    }
+
+    .events-section {
+        padding: 20px 15px;
+    }
+
+    .events-section h3 {
+        font-size: 1.2rem;
+    }
+
+    .events-list {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .event-item {
+        padding: 10px;
+    }
+
+    .event-month,
+    .event-day {
+        font-size: 0.7rem;
+        min-width: 50px;
+        padding: 2px 5px;
+    }
+
+    .event-name {
+        font-size: 0.9rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+}
+
+/* للجوال الصغير */
+@media (max-width: 480px) {
+    .calendar-page {
+        padding: 8px;
+    }
+
+    .calendar-header h1 {
+        font-size: 1.3rem;
+    }
+
+    .current-date-card {
+        padding: 12px;
+    }
+
+    .date-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        padding: 8px 0;
+    }
+
+    .date-row .label {
+        min-width: auto;
+        font-size: 0.9rem;
+    }
+
+    .date-row .value {
+        font-size: 0.9rem;
+        padding-right: 10px;
+    }
+
+    .week-days {
+        padding: 5px 3px;
+    }
+
+    .week-day {
+        padding: 5px 3px;
+        font-size: 0.75rem;
+    }
+
+    .calendar-grid {
+        gap: 2px;
+        padding: 8px;
+    }
+
+    .calendar-day {
+        min-height: 50px;
+        padding: 3px;
+    }
+
+    .day-number {
+        font-size: 0.9rem;
+        margin-bottom: 2px;
+    }
+
+    .event-name,
+    .holiday-name {
+        font-size: 0.5rem;
+    }
+
+    .events-section {
+        padding: 15px 12px;
+    }
+
+    .events-section h3 {
+        font-size: 1.1rem;
+        margin-bottom: 15px;
+    }
+
+    .event-item {
+        padding: 8px;
+        gap: 8px;
+    }
+
+    .event-month,
+    .event-day {
+        font-size: 0.65rem;
+        min-width: 45px;
+    }
+
+    .event-name {
+        font-size: 0.85rem;
+    }
+}
+
+/* للجوال الصغير جداً (أقل من 360px) */
+@media (max-width: 360px) {
+    .calendar-header h1 {
+        font-size: 1.1rem;
+    }
+
+    .week-day {
+        font-size: 0.7rem;
+        padding: 4px 2px;
+    }
+
+    .calendar-day {
+        min-height: 45px;
+    }
+
+    .day-number {
+        font-size: 0.8rem;
+    }
+
+    .event-name,
+    .holiday-name {
+        display: none; /* إخفاء النصوص الصغيرة */
+    }
+
+    .calendar-day.today {
+        border-width: 1px;
+    }
+}
+
+/* ===== تحسينات إضافية للتجربة على الجوال ===== */
+
+/* تأثير اللمس للأزرار */
+@media (hover: none) and (pointer: coarse) {
+    .calendar-day:active {
+        transform: scale(0.95);
+        background: rgba(212, 175, 55, 0.2);
+    }
+
+    .event-item:active {
+        background: #e9ecef;
+    }
+
+    .back-btn:active,
+    .month-select:active,
+    .year-select:active {
+        transform: scale(0.97);
+    }
+}
+
+/* تحسين شريط التمرير للجوال */
+@media (max-width: 768px) {
+    .events-list {
+        max-height: 300px;
+        overflow-y: auto;
+        padding-left: 5px;
+    }
+
+    .events-list::-webkit-scrollbar {
+        width: 4px;
+    }
+
+    .events-list::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 10px;
+    }
+
+    .events-list::-webkit-scrollbar-thumb {
+        background: #d4af37;
+        border-radius: 10px;
+    }
+}
+
+/* ===== الوضع الليلي ===== */
+body.dark-mode .calendar-header,
+body.dark-mode .current-date-card,
+body.dark-mode .calendar-grid,
+body.dark-mode .events-section {
+    background: #2c3e50;
+}
+
+body.dark-mode .calendar-header h1 {
+    color: #d4af37;
+}
+
+body.dark-mode .date-row .label {
+    color: #d4af37;
+}
+
+body.dark-mode .date-row .value {
+    color: #ecf0f1;
+}
+
+body.dark-mode .month-select,
+body.dark-mode .year-select {
+    background: #34495e;
+    color: #ecf0f1;
+    border-color: #d4af37;
+}
+
+body.dark-mode .week-days {
+    background: rgba(212, 175, 55, 0.15);
+}
+
+body.dark-mode .week-day {
+    color: #ecf0f1;
+}
+
+body.dark-mode .calendar-day {
+    background: #34495e;
+}
+
+body.dark-mode .day-number {
+    color: #ecf0f1;
+}
+
+body.dark-mode .events-section h3 {
+    color: #d4af37;
+}
+
+body.dark-mode .event-item {
+    background: #34495e;
+}
+
+body.dark-mode .event-name {
+    color: #ecf0f1;
+}
+
+/* للوضع الليلي على الجوال */
+body.dark-mode @media (max-width: 768px) {
+    .calendar-day.empty {
+        background: transparent;
+    }
+    
+    .events-list::-webkit-scrollbar-track {
+        background: #2c3e50;
+    }
+}

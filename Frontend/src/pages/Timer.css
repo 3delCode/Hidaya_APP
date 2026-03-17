@@ -1,0 +1,67 @@
+/* src/components/competitions/Timer.css */
+
+.competition-timer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px 0;
+}
+
+.timer-circle {
+    position: relative;
+    width: 100px;
+    height: 100px;
+}
+
+.timer-svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.timer-bg {
+    fill: none;
+    stroke: #e0e0e0;
+    stroke-width: 8;
+}
+
+.timer-progress {
+    fill: none;
+    stroke-width: 8;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 1s linear, stroke 0.3s ease;
+}
+
+.timer-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+.timer-value {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #0b3b2c;
+    line-height: 1;
+}
+
+.timer-unit {
+    display: block;
+    font-size: 0.8rem;
+    color: #666;
+}
+
+/* ===== Dark Mode ===== */
+body.dark-mode .timer-bg {
+    stroke: #34495e;
+}
+
+body.dark-mode .timer-value {
+    color: #d4af37;
+}
+
+body.dark-mode .timer-unit {
+    color: #ecf0f1;
+}

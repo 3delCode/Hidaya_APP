@@ -1,0 +1,324 @@
+/* src/pages/TeachersPage.css */
+
+.teachers-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+  padding: 20px;
+  direction: rtl;
+  font-family: 'Cairo', sans-serif;
+}
+
+.dark-mode .teachers-page {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+}
+
+.teachers-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ===== الهيدر ===== */
+.teachers-header {
+  background: linear-gradient(135deg, #1a3b32, #2a5e4a);
+  color: white;
+  padding: 16px 24px;
+  border-radius: 50px;
+  margin-bottom: 30px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  border: 2px solid #d4af37;
+}
+
+.teachers-header h1 {
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: 700;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-icon {
+  font-size: 2rem;
+  background: rgba(255,255,255,0.2);
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.header-count {
+  background: #d4af37;
+  color: #1a3b32;
+  padding: 8px 20px;
+  border-radius: 30px;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.back-btn {
+  background: rgba(255,255,255,0.15);
+  border: 2px solid #d4af37;
+  color: white;
+  padding: 8px 20px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.back-btn:hover {
+  background: #d4af37;
+  color: #1a3b32;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(212,175,55,0.3);
+}
+
+/* ===== تحميل ===== */
+.teachers-loading {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.teachers-loading .spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid #e2e8f0;
+  border-top-color: #d4af37;
+  border-right-color: #1a3b32;
+  border-radius: 50%;
+  animation: spin 1s cubic-bezier(0.68,-0.55,0.265,1.55) infinite;
+  margin-bottom: 20px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.teachers-loading p {
+  color: #1a3b32;
+  font-size: 1.1rem;
+}
+
+.dark-mode .teachers-loading p {
+  color: #d4af37;
+}
+
+/* ===== حالة عدم وجود معلمين ===== */
+.no-teachers {
+  text-align: center;
+  padding: 80px 20px;
+  background: white;
+  border-radius: 30px;
+  border: 2px dashed #e2e8f0;
+}
+
+.dark-mode .no-teachers {
+  background: #1e293b;
+  border-color: #334155;
+}
+
+.no-teachers-icon {
+  font-size: 5rem;
+  margin-bottom: 20px;
+  opacity: 0.5;
+}
+
+.no-teachers h3 {
+  color: #1a3b32;
+  margin-bottom: 10px;
+  font-size: 1.5rem;
+}
+
+.dark-mode .no-teachers h3 {
+  color: #d4af37;
+}
+
+.no-teachers p {
+  color: #718096;
+  font-size: 1.1rem;
+}
+
+/* ===== شبكة المعلمين ===== */
+.teachers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 25px;
+}
+
+/* ===== بطاقة المعلم ===== */
+.teacher-card {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  transition: all 0.3s;
+  cursor: pointer;
+  border: 1px solid rgba(212,175,55,0.2);
+  display: flex;
+  flex-direction: column;
+}
+
+.dark-mode .teacher-card {
+  background: #1e293b;
+  border-color: #334155;
+}
+
+.teacher-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 30px rgba(26,59,50,0.2);
+  border-color: #d4af37;
+}
+
+.teacher-avatar {
+  height: 200px;
+  background: linear-gradient(135deg, #1a3b32, #2a5e4a);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.teacher-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+
+.teacher-card:hover .teacher-avatar img {
+  transform: scale(1.1);
+}
+
+.avatar-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+  color: #d4af37;
+  background: linear-gradient(135deg, #1a3b32, #2a5e4a);
+}
+
+.teacher-info {
+  padding: 20px;
+  flex: 1;
+}
+
+.teacher-info h3 {
+  margin: 0 0 8px 0;
+  color: #1a3b32;
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.dark-mode .teacher-info h3 {
+  color: #d4af37;
+}
+
+.teacher-specialization {
+  color: #d4af37;
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.teacher-bio {
+  color: #718096;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin-bottom: 15px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-align: center;
+}
+
+.dark-mode .teacher-bio {
+  color: #cbd5e0;
+}
+
+.teacher-stats {
+  display: flex;
+  justify-content: center;
+  padding-top: 10px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.dark-mode .teacher-stats {
+  border-top-color: #334155;
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #94a3b8;
+  font-size: 0.9rem;
+}
+
+/* ===== استعلامات الوسائط ===== */
+@media (max-width: 768px) {
+  .teachers-header {
+    flex-direction: column;
+    text-align: center;
+    padding: 15px;
+  }
+
+  .teachers-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .header-count {
+    width: 100%;
+    text-align: center;
+  }
+
+  .teachers-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .teacher-avatar {
+    height: 180px;
+  }
+}
+
+@media (max-width: 480px) {
+  .teachers-header h1 {
+    font-size: 1.3rem;
+  }
+
+  .header-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 1.5rem;
+  }
+
+  .back-btn {
+    padding: 6px 12px;
+    font-size: 0.9rem;
+  }
+
+  .teacher-info h3 {
+    font-size: 1.1rem;
+  }
+
+  .teacher-bio {
+    font-size: 0.85rem;
+  }
+}

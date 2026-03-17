@@ -1,0 +1,426 @@
+/* src/layouts/AppLayout.css */
+
+/* ===== التخطيط الرئيسي ===== */
+.app-layout {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0b3b2c, #1a5e48);
+  direction: rtl;
+  font-family: 'Cairo', sans-serif;
+}
+
+/* ===== الحاوية الرئيسية ===== */
+.dashboard-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 90px 20px 20px;
+}
+
+/* ===== الصفوف والأعمدة ===== */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-right: -10px;
+  margin-left: -10px;
+}
+
+.col-lg-3, .col-lg-6, .col-md-4, .col-md-8 {
+  position: relative;
+  width: 100%;
+  padding-right: 10px;
+  padding-left: 10px;
+}
+
+/* ===== السايدبار ===== */
+.dashboard-sidebar {
+  margin-bottom: 20px;
+}
+
+/* ===== المحتوى الرئيسي ===== */
+.dashboard-feed {
+  min-height: 500px;
+}
+
+/* ===== البطاقات ===== */
+.post-card,
+.ayah-card,
+.hadith-card,
+.wird-card,
+.tasbeeh-card {
+  background: white;
+  border-radius: 15px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  transition: all 0.3s ease;
+}
+
+.post-card:hover,
+.ayah-card:hover,
+.hadith-card:hover,
+.wird-card:hover,
+.tasbeeh-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  border-color: #d4af37;
+}
+
+/* ===== عناوين البطاقات ===== */
+.ayah-title,
+.hadith-title,
+.wird-header h3,
+.tasbeeh-header h3 {
+  color: #0b3b2c;
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin: 0 0 15px 0;
+  border-bottom: 2px solid #d4af37;
+  padding-bottom: 10px;
+}
+
+/* ===== النصوص ===== */
+.ayah-text,
+.hadith-text {
+  color: #333;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  margin: 10px 0;
+}
+
+.ayah-reference,
+.hadith-source {
+  color: #666;
+  font-size: 0.9rem;
+  text-align: left;
+  direction: ltr;
+}
+
+/* ===== الجداول ===== */
+.wird-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.wird-table th {
+  color: #0b3b2c;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 10px;
+  background: rgba(212, 175, 55, 0.1);
+  border-bottom: 2px solid #d4af37;
+}
+
+.wird-table td {
+  padding: 10px;
+  border-bottom: 1px solid #e0e0e0;
+  color: #333;
+}
+
+.wird-table td:first-child {
+  font-weight: 600;
+  color: #d4af37;
+}
+
+/* ===== التسبيح ===== */
+.tasbeeh-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 15px;
+  background: #f8f9fa;
+  border-radius: 10px;
+  margin-bottom: 8px;
+  border-right: 3px solid #d4af37;
+}
+
+.tasbeeh-dhikr {
+  font-weight: 600;
+  color: #333;
+}
+
+.tasbeeh-number {
+  background: #d4af37;
+  color: #0b3b2c;
+  padding: 3px 12px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* ===== أزرار التفاعل ===== */
+.post-actions {
+  display: flex;
+  gap: 15px;
+  margin: 15px 0;
+  padding: 10px 0;
+  border-top: 1px solid #e0e0e0;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.action-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 15px;
+  background: none;
+  border: none;
+  color: #666;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 0.95rem;
+}
+
+.action-btn:hover {
+  color: #d4af37;
+  transform: translateY(-2px);
+}
+
+/* ===== التعليقات ===== */
+.comment-input {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.comment-input input {
+  flex: 1;
+  padding: 12px;
+  border: 2px solid #e0e0e0;
+  border-radius: 25px;
+  font-family: 'Cairo', sans-serif;
+}
+
+.comment-input input:focus {
+  outline: none;
+  border-color: #d4af37;
+}
+
+.comment-input button {
+  width: auto;
+  padding: 12px 25px;
+  background: linear-gradient(135deg, #0b3b2c, #1a5e48);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s;
+  margin-top: 0;
+  box-shadow: 0 4px 15px rgba(11, 59, 44, 0.3);
+}
+
+.comment-input button:hover {
+  background: linear-gradient(135deg, #1a5e48, #0b3b2c);
+  transform: translateY(-2px);
+}
+
+/* ===== قائمة الأدوات ===== */
+.tools-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.tool-item {
+  padding: 12px;
+  background: #f8f9fa;
+  border-radius: 10px;
+  text-align: center;
+  color: #333;
+  font-size: 0.95rem;
+  transition: all 0.3s;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.tool-item:hover {
+  border-color: #d4af37;
+  background: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* ===== آخر منشور ===== */
+.latest-post {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+  background: white;
+  border-radius: 12px;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  margin-top: 15px;
+}
+
+.post-author-img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 2px solid #d4af37;
+  overflow: hidden;
+}
+
+.post-author-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.post-author-img-placeholder {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0b3b2c, #1a5e48);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+.post-info {
+  flex: 1;
+}
+
+.post-author {
+  color: #0b3b2c;
+  font-weight: 600;
+  margin: 0 0 5px 0;
+}
+
+.post-content {
+  color: #666;
+  font-size: 0.9rem;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* ===== تنسيقات الشاشات المختلفة ===== */
+@media (min-width: 992px) {
+  .col-lg-3 { flex: 0 0 25%; max-width: 25%; }
+  .col-lg-6 { flex: 0 0 50%; max-width: 50%; }
+  .d-lg-block { display: block !important; }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  .col-md-4 { flex: 0 0 33.333333%; max-width: 33.333333%; }
+  .col-md-8 { flex: 0 0 66.666667%; max-width: 66.666667%; }
+}
+
+@media (max-width: 767px) {
+  .dashboard-container { padding: 20px 15px; }
+  .d-none { display: none !important; }
+  
+  .tools-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .post-actions {
+    flex-wrap: wrap;
+  }
+  
+  .action-btn {
+    flex: 1;
+    justify-content: center;
+  }
+  
+  .comment-input {
+    flex-direction: column;
+  }
+  
+  .comment-input button {
+    width: 100%;
+  }
+}
+
+/* ===== Dark Mode ===== */
+html.dark-mode .app-layout {
+  background: #1e1e2e;
+}
+
+html.dark-mode .post-card,
+html.dark-mode .ayah-card,
+html.dark-mode .hadith-card,
+html.dark-mode .wird-card,
+html.dark-mode .tasbeeh-card,
+html.dark-mode .latest-post {
+  background: #2d2d3f;
+  border-color: #4a4a5e;
+}
+
+html.dark-mode .ayah-title,
+html.dark-mode .hadith-title,
+html.dark-mode .wird-header h3,
+html.dark-mode .tasbeeh-header h3 {
+  color: #e9b741;
+  border-bottom-color: #e9b741;
+}
+
+html.dark-mode .ayah-text,
+html.dark-mode .hadith-text,
+html.dark-mode .wird-table td,
+html.dark-mode .tasbeeh-dhikr,
+html.dark-mode .tool-item,
+html.dark-mode .post-author {
+  color: #e4e4e7;
+}
+
+html.dark-mode .ayah-reference,
+html.dark-mode .hadith-source,
+html.dark-mode .post-content {
+  color: #a8a8b3;
+}
+
+html.dark-mode .wird-table th {
+  background: #313244;
+  color: #e9b741;
+}
+
+html.dark-mode .tasbeeh-item {
+  background: #313244;
+  border-right-color: #e9b741;
+}
+
+html.dark-mode .tasbeeh-number {
+  background: #e9b741;
+  color: #1e1e2e;
+}
+
+html.dark-mode .tool-item {
+  background: #313244;
+}
+
+html.dark-mode .tool-item:hover {
+  background: #414157;
+  border-color: #e9b741;
+}
+
+html.dark-mode .action-btn {
+  color: #a8a8b3;
+}
+
+html.dark-mode .action-btn:hover {
+  color: #e9b741;
+}
+
+html.dark-mode .comment-input input {
+  background: #313244;
+  border-color: #4a4a5e;
+  color: #e4e4e7;
+}
+
+html.dark-mode .comment-input input:focus {
+  border-color: #e9b741;
+}
+
+html.dark-mode .comment-input button {
+  background: linear-gradient(135deg, #e9b741, #b8860b);
+  color: #1e1e2e;
+}
+
+html.dark-mode .post-author-img-placeholder {
+  background: linear-gradient(135deg, #e9b741, #b8860b);
+  color: #1e1e2e;
+}

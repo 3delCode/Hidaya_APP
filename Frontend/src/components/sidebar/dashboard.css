@@ -1,0 +1,1176 @@
+* {
+  font-family: "Cairo", sans-serif;
+  box-sizing: border-box;
+}
+
+.dashboard-page {
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #0f2a22, #081410);
+  position: relative;
+  overflow-x: hidden;
+  padding-top: 30px;
+  padding-bottom: 30px;
+}
+
+.islamic-pattern-dashboard {
+  position: absolute;
+  inset: 0;
+  background-image: url("https://www.transparenttextures.com/patterns/arabesque.png");
+  opacity: 0.06;
+  pointer-events: none;
+}
+
+.dashboard-container {
+  position: relative;
+  z-index: 2;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* SIDEBAR STYLES */
+.dashboard-sidebar {
+  padding: 0 15px;
+}
+
+.sidebar-card {
+  background: #132a23;
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  border-radius: 15px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+  color: white;
+}
+
+.sidebar-card h4 {
+  color: #d4af37;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+/* AYAH BOX STYLES */
+.ayah-box-card {
+  text-align: center;
+}
+
+.ayah-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.ayah-header h4 {
+  margin: 0;
+  color: #d4af37;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.ayah-reference {
+  color: #9fdac8;
+  font-size: 11px;
+  background: rgba(26, 188, 156, 0.1);
+  padding: 4px 8px;
+  border-radius: 12px;
+}
+
+.ayah-text-ar {
+  font-family: "Amiri", "Scheherazade New", serif;
+  font-size: 1.4rem;
+  color: #9fe0c3;
+  line-height: 2.2rem;
+  margin-bottom: 12px;
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+
+.ayah-text-en {
+  font-family: "Inter", sans-serif;
+  font-size: 0.85rem;
+  color: #b7d7c9;
+  opacity: 0.85;
+  letter-spacing: 0.3px;
+  line-height: 1.6;
+  margin-bottom: 10px;
+  font-style: italic;
+}
+
+.ayah-footer {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(212, 175, 55, 0.15);
+}
+
+/* AYAH NUMBER - QURAN STYLE */
+.ayah-number-container {
+  display: flex;
+  justify-content: center;
+  margin: 12px 0;
+}
+
+.ayah-number {
+  width: 70px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 35% 35%, #ffe8b6, #d4af37 50%, #8b7500);
+  border-radius: 50%;
+  color: #081410;
+  font-weight: 900;
+  font-size: 28px;
+  font-family: "Scheherazade New", serif;
+  box-shadow:
+    0 8px 20px rgba(212, 175, 55, 0.5),
+    inset 0 2px 4px rgba(255, 255, 255, 0.4),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.2);
+  position: relative;
+  border: 2px solid #c9960f;
+}
+
+.ayah-number::before {
+  content: "◆";
+  position: absolute;
+  width: 30%;
+  height: 30%;
+  top: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #d4af37;
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.ayah-number::after {
+  content: "";
+  position: absolute;
+  width: 85%;
+  height: 85%;
+  border-radius: 50%;
+  border: 2px dashed rgba(212, 175, 55, 0.4);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: inset 0 0 15px rgba(212, 175, 55, 0.15);
+}
+
+/* FEED STYLES */
+.dashboard-feed {
+  padding: 0 15px;
+}
+
+.create-post-card {
+  background: #132a23;
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  border-radius: 15px;
+  padding: 20px;
+  margin-bottom: 25px;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+}
+
+.create-post-card h5 {
+  color: #d4af37;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.create-post-textarea {
+  background: #0f1f1a;
+  border: 1px solid rgba(26, 188, 156, 0.3);
+  border-radius: 10px;
+  color: white;
+  padding: 12px;
+  width: 100%;
+  margin-bottom: 12px;
+  resize: vertical;
+  font-family: "Cairo", sans-serif;
+  min-height: 100px;
+}
+
+.create-post-textarea:focus {
+  outline: none;
+  border-color: #1abc9c;
+  box-shadow: 0 0 10px rgba(26, 188, 156, 0.3);
+}
+
+.create-post-textarea::placeholder {
+  color: #7d9b8f;
+}
+
+.upload-media-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #0f1f1a;
+  border: 2px dashed rgba(26, 188, 156, 0.4);
+  border-radius: 10px;
+  padding: 12px;
+  cursor: pointer;
+  margin-bottom: 12px;
+  transition: all 0.3s ease;
+  color: #1abc9c;
+}
+
+.upload-media-label:hover {
+  border-color: #1abc9c;
+  background: rgba(26, 188, 156, 0.05);
+}
+
+.upload-media-label input {
+  display: none;
+}
+
+.media-preview {
+  width: 100%;
+  height: 150px;
+  border-radius: 10px;
+  object-fit: cover;
+  margin-bottom: 12px;
+}
+
+.post-button-group {
+  display: flex;
+  gap: 10px;
+}
+
+.publish-btn {
+  flex: 1;
+  background: linear-gradient(135deg, #1abc9c, #16a085);
+  color: #081410;
+  border: none;
+  padding: 12px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.publish-btn:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 20px rgba(26, 188, 156, 0.6);
+}
+
+.publish-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* POSTS LIST */
+.posts-list {
+  padding: 0 15px;
+}
+
+.post-card {
+  background: #132a23;
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  border-radius: 15px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+}
+
+.post-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+}
+
+.post-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1abc9c, #16a085);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 12px;
+  font-weight: bold;
+  color: #081410;
+}
+
+.post-author-info {
+  flex: 1;
+}
+
+.post-author-name {
+  color: #d4af37;
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+
+.post-time {
+  color: #7d9b8f;
+  font-size: 12px;
+}
+
+.post-content {
+  color: #e0e0e0;
+  margin-bottom: 15px;
+  line-height: 1.6;
+}
+
+.post-media {
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 15px;
+  max-height: 400px;
+  object-fit: cover;
+}
+
+.post-footer {
+  display: flex;
+  gap: 15px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(212, 175, 55, 0.15);
+}
+
+.post-action {
+  flex: 1;
+  background: transparent;
+  border: 1px solid rgba(26, 188, 156, 0.3);
+  color: #1abc9c;
+  padding: 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 14px;
+}
+
+.post-action:hover {
+  background: rgba(26, 188, 156, 0.1);
+  border-color: #1abc9c;
+}
+
+/* AYAH BOX STYLES */
+.ayah-box-card {
+  background: #132a23;
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  border-radius: 15px;
+  padding: 20px;
+  text-align: center;
+}
+
+.ayah-text-ar {
+  font-family: "Amiri", "Scheherazade New", serif;
+  font-size: 1.4rem;
+  color: #9fe0c3;
+  line-height: 2.2rem;
+  margin-bottom: 10px;
+}
+
+.ayah-text-en {
+  font-family: "Inter", sans-serif;
+  font-size: 0.85rem;
+  color: #b7d7c9;
+  opacity: 0.85;
+}
+
+/* PRAYER TIMES STYLES */
+.prayer-times-card {
+  background: #132a23;
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  border-radius: 15px;
+  padding: 20px;
+}
+
+.prayer-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+  color: #e0e0e0;
+}
+
+.prayer-item:last-child {
+  border-bottom: none;
+}
+
+.prayer-name {
+  color: #d4af37;
+  font-weight: 500;
+}
+
+.prayer-time {
+  color: #9fdac8;
+}
+
+/* COMMENTS SECTION */
+.comments-section {
+  background: #0f1f1a;
+  border-radius: 10px;
+  padding: 15px;
+  margin-top: 15px;
+  border: 1px solid rgba(26, 188, 156, 0.2);
+}
+
+.comments-list {
+  margin-bottom: 15px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.comment-item {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding: 10px;
+  background: rgba(26, 188, 156, 0.05);
+  border-radius: 10px;
+  position: relative;
+}
+
+.comment-avatar {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1abc9c, #16a085);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: bold;
+  color: #081410;
+  flex-shrink: 0;
+}
+
+.comment-content {
+  flex: 1;
+}
+
+.comment-author {
+  color: #d4af37;
+  font-weight: 600;
+  font-size: 13px;
+  margin-bottom: 3px;
+}
+
+.comment-text {
+  color: #9fdac8;
+  font-size: 13px;
+  margin: 5px 0;
+  word-wrap: break-word;
+}
+
+.comment-time {
+  color: #7d9b8f;
+  font-size: 11px;
+}
+
+.comment-delete {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  background: rgba(255, 0, 0, 0.1);
+  border: 1px solid rgba(255, 0, 0, 0.3);
+  color: #ff6b6b;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 12px;
+  transition: all 0.3s ease;
+  display: none;
+}
+
+.comment-item:hover .comment-delete {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.comment-delete:hover {
+  background: rgba(255, 0, 0, 0.3);
+}
+
+.add-comment {
+  display: flex;
+  gap: 8px;
+}
+
+.comment-input {
+  flex: 1;
+  background: #0f1f1a;
+  border: 1px solid rgba(26, 188, 156, 0.3);
+  border-radius: 8px;
+  color: #fff;
+  padding: 10px 12px;
+  font-family: "Cairo", sans-serif;
+  font-size: 13px;
+}
+
+.comment-input:focus {
+  outline: none;
+  border-color: #1abc9c;
+  box-shadow: 0 0 8px rgba(26, 188, 156, 0.2);
+}
+
+.comment-input::placeholder {
+  color: #7d9b8f;
+}
+
+.comment-submit {
+  background: linear-gradient(135deg, #1abc9c, #16a085);
+  color: #081410;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.3s ease;
+}
+
+.comment-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 3px 10px rgba(26, 188, 156, 0.3);
+}
+
+/* EDIT COMMENT */
+.edit-comment {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.edit-input {
+  background: #0f1f1a;
+  border: 1px solid rgba(26, 188, 156, 0.4);
+  border-radius: 8px;
+  color: #fff;
+  padding: 8px 12px;
+  font-family: "Cairo", sans-serif;
+  font-size: 13px;
+  width: 100%;
+}
+
+.edit-input:focus {
+  outline: none;
+  border-color: #1abc9c;
+  box-shadow: 0 0 8px rgba(26, 188, 156, 0.2);
+}
+
+.edit-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.edit-save,
+.edit-cancel {
+  flex: 1;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 12px;
+  transition: all 0.3s ease;
+}
+
+.edit-save {
+  background: #16a085;
+  color: #081410;
+}
+
+.edit-save:hover {
+  background: #1abc9c;
+}
+
+.edit-cancel {
+  background: rgba(255, 0, 0, 0.2);
+  color: #ff6b6b;
+  border: 1px solid rgba(255, 0, 0, 0.3);
+}
+
+.edit-cancel:hover {
+  background: rgba(255, 0, 0, 0.3);
+}
+
+/* COMMENT ACTIONS */
+.comment-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 5px;
+}
+
+.comment-action-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 4px 8px;
+  transition: all 0.2s ease;
+}
+
+.comment-action-btn:hover {
+  transform: scale(1.2);
+}
+
+.comment-action-btn.delete {
+  color: #ff6b6b;
+}
+
+/* REPLY SECTION */
+.reply-section {
+  margin-top: 10px;
+  margin-left: 20px;
+  padding-left: 15px;
+  border-left: 2px solid rgba(26, 188, 156, 0.2);
+}
+
+.reply-toggle {
+  background: transparent;
+  border: none;
+  color: #1abc9c;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 0;
+  transition: color 0.2s ease;
+}
+
+.reply-toggle:hover {
+  color: #16a085;
+  text-decoration: underline;
+}
+
+.replies-container {
+  margin-top: 10px;
+}
+
+.replies-list {
+  max-height: 200px;
+  overflow-y: auto;
+  margin-bottom: 10px;
+}
+
+.reply-item {
+  display: flex;
+  gap: 10px;
+  padding: 10px;
+  background: rgba(26, 188, 156, 0.03);
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+
+.reply-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #d4af37, #c9960f);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: bold;
+  color: #081410;
+  flex-shrink: 0;
+}
+
+.reply-content {
+  flex: 1;
+}
+
+.reply-author {
+  color: #d4af37;
+  font-weight: 600;
+  font-size: 12px;
+  margin-bottom: 3px;
+}
+
+.reply-text {
+  color: #9fdac8;
+  font-size: 12px;
+  margin: 3px 0;
+  word-wrap: break-word;
+}
+
+.reply-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 5px;
+}
+
+.reply-time {
+  color: #7d9b8f;
+  font-size: 10px;
+}
+
+.delete-reply {
+  background: transparent;
+  border: none;
+  color: #ff6b6b;
+  cursor: pointer;
+  font-size: 12px;
+  padding: 2px 6px;
+  transition: all 0.2s ease;
+}
+
+.delete-reply:hover {
+  transform: scale(1.2);
+}
+
+.add-reply {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.reply-input {
+  flex: 1;
+  background: #0f1f1a;
+  border: 1px solid rgba(26, 188, 156, 0.2);
+  border-radius: 6px;
+  color: #fff;
+  padding: 8px 10px;
+  font-family: "Cairo", sans-serif;
+  font-size: 12px;
+}
+
+.reply-input:focus {
+  outline: none;
+  border-color: #1abc9c;
+  box-shadow: 0 0 8px rgba(26, 188, 156, 0.2);
+}
+
+.reply-input::placeholder {
+  color: #7d9b8f;
+}
+
+.reply-submit {
+  background: #1abc9c;
+  color: #081410;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 12px;
+  transition: all 0.3s ease;
+}
+
+.reply-submit:hover {
+  background: #16a085;
+  transform: translateY(-2px);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .dashboard-container {
+    padding: 0 10px;
+  }
+
+  .create-post-textarea {
+    min-height: 80px;
+  }
+
+  .post-avatar {
+    width: 40px;
+    height: 40px;
+    font-size: 14px;
+  }
+
+  .ayah-text-ar {
+    font-size: 1.2rem;
+    line-height: 1.8rem;
+  }
+
+  .comments-list {
+    max-height: 250px;
+  }
+
+  .reply-section {
+    margin-left: 10px;
+  }
+}
+
+/* DAILY DHIKR & HADITH STYLES */
+.daily-dhikr-card {
+  background: #132a23;
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+  animation: slideIn 0.6s ease-out;
+}
+
+.daily-dhikr-card h4 {
+  color: #1abc9c;
+  margin-bottom: 16px;
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+  border-bottom: 2px solid rgba(26, 188, 156, 0.3);
+  padding-bottom: 10px;
+}
+
+.daily-dhikr-card h5 {
+  color: #d4af37;
+  font-size: 16px;
+  margin-top: 10px;
+  margin-bottom: 8px;
+}
+
+.dhikr-item {
+  margin-bottom: 15px;
+}
+
+.dhikr-text {
+  color: #e0e0e0;
+  font-size: 14px;
+  line-height: 1.6;
+  font-family: "Cairo", sans-serif;
+  background: rgba(26, 188, 156, 0.08);
+  padding: 12px;
+  border-right: 3px solid #1abc9c;
+  border-radius: 6px;
+  margin-bottom: 8px;
+}
+
+.dhikr-source {
+  font-size: 12px;
+  color: #1abc9c;
+  display: block;
+  text-align: center;
+  opacity: 0.8;
+}
+
+.dhikr-divider {
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(212, 175, 55, 0.3),
+    transparent
+  );
+  margin: 16px 0;
+}
+
+.hadith-item {
+  margin-top: 15px;
+}
+
+.hadith-text {
+  color: #e0e0e0;
+  font-size: 14px;
+  line-height: 1.6;
+  font-family: "Cairo", sans-serif;
+  background: rgba(212, 175, 55, 0.08);
+  padding: 12px;
+  border-right: 3px solid #d4af37;
+  border-radius: 6px;
+  margin-bottom: 8px;
+}
+
+.hadith-source {
+  font-size: 12px;
+  color: #d4af37;
+  display: block;
+  text-align: center;
+  opacity: 0.8;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* ===== DAILY DHIKR ANIMATIONS ===== */
+@keyframes dhikrFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes titleBounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes badgeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes contentSlide {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Classes للأذكار */
+.dhikr-fade-in {
+  animation: dhikrFadeIn 0.6s ease-out;
+}
+
+.dhikr-title-animate {
+  animation: titleBounce 1s ease-in-out 0.3s both;
+}
+
+.badge-slide-in {
+  animation: badgeSlideIn 0.7s ease-out 0.2s both;
+}
+
+.dhikr-content-slide {
+  animation: contentSlide 0.8s ease-out 0.4s both;
+}
+
+/* ===== DAILY HADITH ANIMATIONS ===== */
+@keyframes hadithFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.hadith-fade-in {
+  animation: hadithFadeIn 0.6s ease-out;
+}
+
+.hadith-title-animate {
+  animation: titleBounce 1s ease-in-out 0.3s both;
+}
+
+.badge-slide-in-delayed {
+  animation: badgeSlideIn 0.7s ease-out 0.2s both;
+}
+
+.hadith-content-slide {
+  animation: contentSlide 0.8s ease-out 0.4s both;
+}
+/* ===== AYAH BOX ANIMATIONS ===== */
+@keyframes ayahFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ayahRefSlide {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes ayahNumberPop {
+  0% {
+    opacity: 0;
+    transform: scale(0) rotate(0deg);
+  }
+  70% {
+    transform: scale(1.1) rotate(10deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes ayahTextSlide {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes translationFade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Classes للآيات */
+.ayah-fade-in {
+  animation: ayahFadeIn 0.6s ease-out;
+}
+
+.ayah-header-animate {
+  animation: fadeIn 0.5s ease-out 0.2s both;
+}
+
+.ayah-ref-slide {
+  animation: ayahRefSlide 0.6s ease-out 0.3s both;
+}
+
+.ayah-content-slide {
+  animation: ayahTextSlide 0.7s ease-out 0.4s both;
+}
+
+.ayah-number-pop {
+  animation: ayahNumberPop 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) 0.5s both;
+}
+
+.ayah-translation-slide {
+  animation: translationFade 0.7s ease-out 0.6s both;
+}
+
+.ayah-footer-fade {
+  animation: fadeIn 0.5s ease-out 0.7s both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+/* ===== DAILY WIRD ANIMATIONS ===== */
+@keyframes wirdFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes wirdHeaderSlide {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes wirdContentFade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes wirdAyahStagger {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes buttonPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(26, 188, 156, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(26, 188, 156, 0);
+  }
+}
+
+/* Classes للورد */
+.wird-fade-in {
+  animation: wirdFadeIn 0.6s ease-out;
+}
+
+.wird-title-animate {
+  animation: titleBounce 1s ease-in-out 0.3s both;
+}
+
+.wird-button {
+  animation: fadeIn 0.5s ease-out 0.2s both;
+}
+
+.button-hover-effect:hover {
+  animation: buttonPulse 1.5s infinite;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(26, 188, 156, 0.4);
+}
+
+.wird-header-animate {
+  animation: wirdHeaderSlide 0.6s ease-out 0.3s both;
+}
+
+.wird-content-animate {
+  animation: wirdContentFade 0.7s ease-out 0.4s both;
+}
+
+.wird-ayah-stagger {
+  animation: wirdAyahStagger 0.5s ease-out forwards;
+}
+
+.wird-ayah-stagger:nth-child(1) {
+  animation-delay: 0.5s;
+}
+.wird-ayah-stagger:nth-child(2) {
+  animation-delay: 0.55s;
+}
+.wird-ayah-stagger:nth-child(3) {
+  animation-delay: 0.6s;
+}
+.wird-ayah-stagger:nth-child(4) {
+  animation-delay: 0.65s;
+}
+.wird-ayah-stagger:nth-child(5) {
+  animation-delay: 0.7s;
+}
+

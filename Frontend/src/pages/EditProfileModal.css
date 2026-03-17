@@ -1,0 +1,632 @@
+/* src/components/EditProfileModal.css */
+
+/* =====================================
+   🎨 استيراد الخطوط
+   ===================================== */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap');
+
+/* =====================================
+   🌟 الخلفية (Glassmorphism)
+   ===================================== */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(12px) saturate(180%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+  direction: rtl;
+  animation: fadeIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  padding: 20px;
+}
+
+@keyframes fadeIn {
+  from { 
+    opacity: 0;
+    backdrop-filter: blur(0px);
+  }
+  to { 
+    opacity: 1;
+    backdrop-filter: blur(12px) saturate(180%);
+  }
+}
+
+/* =====================================
+   💎 المودال الرئيسي - تحفة فنية
+   ===================================== */
+.modal-content {
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(20px);
+  border-radius: 48px;
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 
+    0 30px 60px rgba(0, 0, 0, 0.3),
+    0 0 0 2px rgba(212, 175, 55, 0.3),
+    inset 0 2px 4px rgba(255, 255, 255, 0.5);
+  animation: slideUp 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  position: relative;
+}
+
+.modal-content::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(135deg, #d4af37, #1a3b32, #d4af37);
+  border-radius: 50px;
+  z-index: -1;
+  animation: borderGlow 3s ease infinite;
+  opacity: 0.5;
+}
+
+@keyframes borderGlow {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(60px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.dark-mode .modal-content {
+  background: rgba(15, 23, 42, 0.98);
+  backdrop-filter: blur(20px);
+  border-color: rgba(230, 196, 94, 0.3);
+}
+
+/* =====================================
+   👑 الهيدر - تاج المودال
+   ===================================== */
+.modal-header {
+  padding: 28px 32px 20px;
+  border-bottom: 3px solid #d4af37;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg, #1a3b32, #2a5e4a);
+  color: white;
+  border-radius: 48px 48px 0 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.modal-header::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.3) 0%, transparent 70%);
+  animation: rotate 20s linear infinite;
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  position: relative;
+  z-index: 2;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+.header-icon {
+  font-size: 2.2rem;
+  background: linear-gradient(135deg, #d4af37, #e6c45e);
+  color: #1a3b32;
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+  transform: rotate(-5deg);
+  transition: transform 0.3s ease;
+}
+
+.modal-header:hover .header-icon {
+  transform: rotate(0deg) scale(1.1);
+}
+
+.modal-close {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  font-size: 2.2rem;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  line-height: 1;
+  position: relative;
+  z-index: 2;
+  font-weight: 300;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.modal-close:hover:not(:disabled) {
+  background: #d4af37;
+  border-color: #d4af37;
+  transform: rotate(180deg) scale(1.1);
+  color: #1a3b32;
+  box-shadow: 0 10px 25px rgba(212, 175, 55, 0.4);
+}
+
+/* =====================================
+   📦 جسم المودال
+   ===================================== */
+.modal-body {
+  padding: 32px;
+  max-height: 60vh;
+  overflow-y: auto;
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(5px);
+}
+
+.dark-mode .modal-body {
+  background: rgba(15, 23, 42, 0.5);
+}
+
+/* =====================================
+   ✨ الحقول - تصميم فاخر
+   ===================================== */
+.form-group {
+  margin-bottom: 24px;
+  position: relative;
+}
+
+.form-group label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  color: #1a3b32;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.dark-mode .form-group label {
+  color: #e2e8f0;
+}
+
+.required {
+  color: #e53e3e;
+  background: rgba(229, 62, 62, 0.1);
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-size: 0.65rem;
+}
+
+/* الحقول العادية - تصميم عصري */
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 16px 20px;
+  border: 2px solid #e2e8f0;
+  border-radius: 24px;
+  font-size: 1rem;
+  font-family: 'Cairo', sans-serif;
+  transition: all 0.3s ease;
+  background: white;
+  color: #1a3b32;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+}
+
+.dark-mode .form-group input,
+.dark-mode .form-group textarea {
+  background: #1e293b;
+  border-color: #334155;
+  color: #e2e8f0;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #d4af37;
+  box-shadow: 
+    0 0 0 4px rgba(212, 175, 55, 0.2),
+    0 10px 20px rgba(0,0,0,0.1);
+  transform: translateY(-3px);
+}
+
+/* =====================================
+   🔒 الحقول المقروءة فقط - تصميم خاص
+   ===================================== */
+.readonly-field {
+  width: 100%;
+  padding: 16px 20px;
+  background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+  border: 2px dashed #cbd5e1;
+  border-radius: 24px;
+  font-size: 1rem;
+  color: #1a3b32;
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+  position: relative;
+  overflow: hidden;
+}
+
+.readonly-field::before {
+  content: '🔒';
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.2rem;
+  opacity: 0.5;
+}
+
+.dark-mode .readonly-field {
+  background: linear-gradient(135deg, #1e293b, #0f172a);
+  border-color: #475569;
+  color: #e2e8f0;
+}
+
+.readonly-value {
+  font-family: 'Cairo', sans-serif;
+  font-weight: 600;
+  direction: ltr;
+  text-align: left;
+  width: 100%;
+  padding-right: 30px;
+  font-size: 1.05rem;
+}
+
+/* شارة القراءة فقط */
+.readonly-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: linear-gradient(135deg, #64748b, #475569);
+  color: white;
+  font-size: 0.65rem;
+  padding: 4px 12px;
+  border-radius: 30px;
+  margin-right: 10px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.readonly-badge::before {
+  content: '🔒';
+  font-size: 0.7rem;
+}
+
+/* ملاحظة الحقل */
+.field-note {
+  font-size: 0.75rem;
+  color: #64748b;
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  background: rgba(100, 116, 139, 0.1);
+  border-radius: 30px;
+  width: fit-content;
+}
+
+/* =====================================
+   ❌ رسائل الخطأ
+   ===================================== */
+.error-message {
+  color: #f44336;
+  font-size: 0.8rem;
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  background: rgba(244, 67, 54, 0.1);
+  border-radius: 20px;
+  width: fit-content;
+}
+
+.error-message::before {
+  content: '⚠️';
+  font-size: 0.9rem;
+}
+
+.form-group input.error {
+  border-color: #f44336;
+  background: rgba(244, 67, 54, 0.05);
+}
+
+/* =====================================
+   📱 صف الحقول
+   ===================================== */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+/* =====================================
+   📝 ملاحظة النموذج
+   ===================================== */
+.form-note {
+  background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+  padding: 16px 20px;
+  border-radius: 30px;
+  font-size: 0.85rem;
+  color: #475569;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+}
+
+.dark-mode .form-note {
+  background: linear-gradient(135deg, #1e293b, #0f172a);
+  color: #94a3b8;
+  border-color: #334155;
+}
+
+.note-icon {
+  font-size: 1.2rem;
+  background: #d4af37;
+  color: #1a3b32;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* =====================================
+   🎯 تذييل المودال - أزرار فاخرة
+   ===================================== */
+.modal-footer {
+  padding: 24px 32px 32px;
+  border-top: 3px solid rgba(212, 175, 55, 0.3);
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  background: linear-gradient(to top, rgba(0,0,0,0.02), transparent);
+  border-radius: 0 0 48px 48px;
+}
+
+/* الأزرار - تصميم ثلاثي الأبعاد */
+.btn-cancel,
+.btn-save {
+  padding: 16px 32px;
+  border-radius: 40px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  border: none;
+  font-family: 'Cairo', sans-serif;
+  min-width: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.btn-cancel::before,
+.btn-save::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s ease, height 0.6s ease;
+}
+
+.btn-cancel:hover::before,
+.btn-save:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+/* زر الإلغاء */
+.btn-cancel {
+  background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+  color: #475569;
+  border: 2px solid #cbd5e1;
+}
+
+.dark-mode .btn-cancel {
+  background: linear-gradient(135deg, #1e293b, #0f172a);
+  color: #94a3b8;
+  border-color: #334155;
+}
+
+.btn-cancel:hover:not(:disabled) {
+  background: linear-gradient(135deg, #e2e8f0, #cbd5e1);
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 20px 30px rgba(0,0,0,0.15);
+  color: #1e293b;
+}
+
+/* زر الحفظ */
+.btn-save {
+  background: linear-gradient(135deg, #1a3b32, #2a5e4a);
+  color: white;
+  border: 2px solid #d4af37;
+  box-shadow: 0 10px 25px rgba(26, 59, 50, 0.3);
+}
+
+.btn-save:hover:not(:disabled) {
+  background: linear-gradient(135deg, #d4af37, #e6c45e);
+  color: #1a3b32;
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 
+    0 20px 30px rgba(212, 175, 55, 0.3),
+    0 0 0 3px rgba(212, 175, 55, 0.3);
+}
+
+.btn-cancel:disabled,
+.btn-save:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.btn-icon {
+  font-size: 1.3rem;
+  filter: drop-shadow(0 2px 2px rgba(0,0,0,0.1));
+}
+
+/* سبينر */
+.spinner-small {
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(255,255,255,0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
+}
+
+/* =====================================
+   📜 شريط التمرير - تصميم مخصص
+   ===================================== */
+.modal-body::-webkit-scrollbar {
+  width: 8px;
+}
+
+.modal-body::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 10px;
+  margin: 10px;
+}
+
+.modal-body::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #1a3b32, #2a5e4a);
+  border-radius: 10px;
+  border: 2px solid #f1f5f9;
+}
+
+.modal-body::-webkit-scrollbar-thumb:hover {
+  background: #d4af37;
+}
+
+/* =====================================
+   📱 استعلامات الوسائط
+   ===================================== */
+@media (max-width: 768px) {
+  .modal-content {
+    max-width: 95%;
+    border-radius: 36px;
+  }
+  
+  .modal-header {
+    padding: 24px 28px 16px;
+  }
+  
+  .modal-header h2 {
+    font-size: 1.5rem;
+  }
+  
+  .header-icon {
+    width: 45px;
+    height: 45px;
+    font-size: 1.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .modal-header {
+    padding: 20px 24px 14px;
+  }
+  
+  .modal-header h2 {
+    font-size: 1.3rem;
+  }
+  
+  .header-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 1.5rem;
+  }
+  
+  .modal-close {
+    width: 40px;
+    height: 40px;
+    font-size: 1.8rem;
+  }
+  
+  .modal-body {
+    padding: 24px;
+  }
+  
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  
+  .modal-footer {
+    flex-direction: column;
+    padding: 20px 24px 28px;
+    gap: 12px;
+  }
+  
+  .btn-cancel,
+  .btn-save {
+    width: 100%;
+    min-width: auto;
+    padding: 14px 24px;
+  }
+  
+  .readonly-badge {
+    display: inline;
+    margin-right: 4px;
+  }
+  
+  .readonly-field::before {
+    display: none;
+  }
+  
+  .readonly-value {
+    padding-right: 0;
+  }
+}

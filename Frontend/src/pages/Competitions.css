@@ -1,0 +1,599 @@
+/* src/pages/Competitions.css */
+
+.competitions-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0b3b2c, #1a5e48);
+    padding: 20px;
+    direction: rtl;
+    font-family: 'Cairo', sans-serif;
+}
+
+.competitions-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.competitions-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: white;
+    padding: 15px 25px;
+    border-radius: 50px;
+    margin-bottom: 30px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    border: 2px solid #d4af37;
+}
+
+.competitions-header h1 {
+    color: #0b3b2c;
+    font-size: 1.8rem;
+    margin: 0;
+}
+
+.competitions-header .back-btn {
+    padding: 10px 25px;
+    border: none;
+    border-radius: 25px;
+    background: #d4af37;
+    color: #0b3b2c;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+/* ===== شاشة البداية ===== */
+.start-screen {
+    background: white;
+    border-radius: 30px;
+    padding: 40px;
+    border: 2px solid #d4af37;
+    text-align: center;
+}
+
+.start-screen h2 {
+    color: #0b3b2c;
+    font-size: 1.8rem;
+    margin-bottom: 30px;
+}
+
+.level-selector {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+.level-btn {
+    padding: 15px 30px;
+    border: 2px solid #e0e0e0;
+    border-radius: 15px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    background: white;
+}
+
+.level-btn.easy.active,
+.level-btn.easy:hover {
+    background: #27ae60;
+    color: white;
+    border-color: #27ae60;
+}
+
+.level-btn.medium.active,
+.level-btn.medium:hover {
+    background: #f39c12;
+    color: white;
+    border-color: #f39c12;
+}
+
+.level-btn.hard.active,
+.level-btn.hard:hover {
+    background: #e74c3c;
+    color: white;
+    border-color: #e74c3c;
+}
+
+.start-btn {
+    padding: 15px 40px;
+    background: linear-gradient(135deg, #0b3b2c, #1a5e48);
+    color: white;
+    border: none;
+    border-radius: 15px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-bottom: 30px;
+}
+
+.start-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(11, 59, 44, 0.3);
+}
+
+.game-rules {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 15px;
+    text-align: right;
+}
+
+.game-rules h3 {
+    color: #0b3b2c;
+    margin-bottom: 15px;
+}
+
+.game-rules ul {
+    list-style: none;
+    padding: 0;
+}
+
+.game-rules li {
+    padding: 8px 0;
+    color: #333;
+    border-bottom: 1px solid #eee;
+}
+
+/* ===== شاشة اللعب ===== */
+.game-screen {
+    background: white;
+    border-radius: 30px;
+    padding: 30px;
+    border: 2px solid #d4af37;
+}
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 15px;
+}
+
+.level-indicator, .score-indicator, .question-counter {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.level-value.easy { color: #27ae60; }
+.level-value.medium { color: #f39c12; }
+.level-value.hard { color: #e74c3c; }
+
+.timer-container {
+    height: 30px;
+    background: #f0f0f0;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    position: relative;
+    overflow: hidden;
+}
+
+.timer-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #27ae60, #f39c12, #e74c3c);
+    transition: width 1s linear;
+}
+
+.timer-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #0b3b2c;
+    font-weight: bold;
+}
+
+.question-card {
+    margin-top: 20px;
+}
+
+.question-category {
+    display: inline-block;
+    padding: 5px 15px;
+    background: #d4af37;
+    color: #0b3b2c;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+}
+
+.question-text {
+    color: #0b3b2c;
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.options-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.option-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    background: white;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.option-btn:hover:not(:disabled) {
+    border-color: #d4af37;
+    transform: translateX(-5px);
+}
+
+.option-btn.selected {
+    border-color: #d4af37;
+    background: rgba(212, 175, 55, 0.1);
+}
+
+.option-btn.correct {
+    border-color: #27ae60;
+    background: rgba(39, 174, 96, 0.1);
+}
+
+.option-btn.wrong {
+    border-color: #e74c3c;
+    background: rgba(231, 76, 60, 0.1);
+}
+
+.option-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.option-letter {
+    width: 35px;
+    height: 35px;
+    background: #d4af37;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+/* ===== شاشة النتيجة ===== */
+.result-screen {
+    background: white;
+    border-radius: 30px;
+    padding: 40px;
+    border: 2px solid #d4af37;
+    text-align: center;
+}
+
+.result-screen h2 {
+    color: #0b3b2c;
+    font-size: 2rem;
+    margin-bottom: 30px;
+}
+
+.score-card {
+    background: #f8f9fa;
+    padding: 30px;
+    border-radius: 20px;
+    margin-bottom: 30px;
+}
+
+.score-card > div {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 0;
+    border-bottom: 1px solid #d4af37;
+}
+
+.score-card > div:last-child {
+    border-bottom: none;
+}
+
+.score-label {
+    color: #0b3b2c;
+    font-weight: 600;
+}
+
+.score-value {
+    color: #d4af37;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.result-actions {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.play-again-btn, .change-level-btn {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.play-again-btn {
+    background: linear-gradient(135deg, #0b3b2c, #1a5e48);
+    color: white;
+}
+
+.change-level-btn {
+    background: #d4af37;
+    color: #0b3b2c;
+}
+
+.play-again-btn:hover, .change-level-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+    .competitions-header {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .level-selector {
+        flex-direction: column;
+    }
+
+    .options-container {
+        grid-template-columns: 1fr;
+    }
+
+    .result-actions {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    .game-header {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .score-card > div {
+        flex-direction: column;
+        gap: 5px;
+    }
+}
+
+/* ===== Dark Mode ===== */
+body.dark-mode .competitions-header {
+    background: #2c3e50;
+}
+
+body.dark-mode .competitions-header h1 {
+    color: #d4af37;
+}
+
+body.dark-mode .start-screen,
+body.dark-mode .game-screen,
+body.dark-mode .result-screen {
+    background: #2c3e50;
+}
+
+body.dark-mode .game-header {
+    background: #34495e;
+}
+
+body.dark-mode .question-text {
+    color: #ecf0f1;
+}
+
+body.dark-mode .option-btn {
+    background: #34495e;
+    color: #ecf0f1;
+    border-color: #d4af37;
+}
+
+body.dark-mode .score-card {
+    background: #34495e;
+}
+
+body.dark-mode .score-label {
+    color: #d4af37;
+}
+/* ===== تحسين ألوان القواعد في الوضع الليلي ===== */
+body.dark-mode .game-rules {
+    background: #2c3e50;
+    border: 1px solid #d4af37;
+}
+
+body.dark-mode .game-rules h3 {
+    color: #d4af37;
+}
+
+body.dark-mode .game-rules ul {
+    color: #ecf0f1;
+}
+
+body.dark-mode .game-rules li {
+    color: #ecf0f1;
+    border-bottom-color: #d4af37;
+}
+
+body.dark-mode .game-rules li:last-child {
+    border-bottom: none;
+}
+
+/* تلوين النقاط في القواعد */
+body.dark-mode .game-rules li:first-child {
+    color: #f39c12; /* برتقالي للتايمر */
+}
+
+body.dark-mode .game-rules li:nth-child(2) {
+    color: #27ae60; /* أخضر للسهل */
+}
+
+body.dark-mode .game-rules li:nth-child(3) {
+    color: #f39c12; /* برتقالي للمتوسط */
+}
+
+body.dark-mode .game-rules li:nth-child(4) {
+    color: #e74c3c; /* أحمر للصعب */
+}
+
+body.dark-mode .game-rules li:nth-child(5) {
+    color: #e74c3c; /* أحمر للـ 5 أسئلة */
+}
+body.dark-mode .game-rules li::before {
+    content: '•';
+    color: #d4af37;
+    margin-left: 8px;
+    font-size: 1.2rem;
+}
+
+body.dark-mode .game-rules li:first-child::before {
+    color: #f39c12;
+}
+
+body.dark-mode .game-rules li:nth-child(2)::before {
+    color: #27ae60;
+}
+
+body.dark-mode .game-rules li:nth-child(3)::before {
+    color: #f39c12;
+}
+
+body.dark-mode .game-rules li:nth-child(4)::before {
+    color: #e74c3c;
+}
+
+body.dark-mode .game-rules li:nth-child(5)::before {
+    color: #e74c3c;
+}
+/* أضف في آخر الملف */
+
+.header-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.header-btn {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: 2px solid #d4af37;
+    background: white;
+    color: #0b3b2c;
+    font-size: 1.3rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.header-btn:hover {
+    background: #d4af37;
+    color: white;
+    transform: scale(1.1);
+}
+
+.competitions-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.game-screen {
+    background: white;
+    border-radius: 30px;
+    padding: 25px;
+    border: 2px solid #d4af37;
+}
+
+/* تحسينات للشاشات الصغيرة */
+@media (max-width: 768px) {
+    .competitions-header {
+        flex-wrap: wrap;
+    }
+
+    .header-actions {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* ===== Dark Mode ===== */
+body.dark-mode .header-btn {
+    background: #34495e;
+    color: #d4af37;
+    border-color: #d4af37;
+}
+
+body.dark-mode .header-btn:hover {
+    background: #d4af37;
+    color: #2c3e50;
+}
+
+body.dark-mode .game-screen {
+    background: #2c3e50;
+}
+/* ===== إجبار ظهور المكونات ===== */
+.leaderboard,
+.achievements {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: relative !important;
+    z-index: 100 !important;
+    margin: 20px 0 !important;
+    width: 100% !important;
+    min-height: 200px !important;
+    background-color: #f0f0f0 !important; /* لون مؤقت للتأكد */
+    border: 3px solid red !important; /* حدود حمراء مؤقتة */
+}
+
+/* خلفية مؤقتة للتأكد */
+.leaderboard {
+    background-color: rgba(0, 255, 0, 0.1) !important;
+}
+
+.achievements {
+    background-color: rgba(0, 0, 255, 0.1) !important;
+}
+/* في Competitions.css */
+.level-selector {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+.level-btn {
+    padding: 10px 25px;
+    border: 2px solid #d4af37;
+    background: transparent;
+    color: #0b3b2c;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.level-btn:hover {
+    background: rgba(212, 175, 55, 0.1);
+}
+
+.level-btn.active {
+    background: #d4af37;
+    color: #0b3b2c;
+}

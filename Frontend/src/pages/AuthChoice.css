@@ -1,0 +1,105 @@
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(3px);
+}
+
+.auth-choice-modal {
+  width: 420px;
+  background: #132a23;
+  padding: 50px 30px;
+  border-radius: 20px;
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.9);
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  text-align: center;
+  animation: slideUp 0.4s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.logo-modal {
+  color: #d4af37;
+  font-size: 42px;
+  margin-bottom: 15px;
+  font-weight: 700;
+}
+
+.welcome-text {
+  color: #9fdac8;
+  font-size: 16px;
+  margin-bottom: 35px;
+  font-weight: 500;
+}
+
+.button-group {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.choice-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px;
+  border: none;
+  border-radius: 15px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.choice-btn.new-user {
+  background: linear-gradient(135deg, #1abc9c, #16a085);
+  color: #081410;
+}
+
+.choice-btn.new-user:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(26, 188, 156, 0.4);
+}
+
+.choice-btn.existing-user {
+  background: linear-gradient(135deg, #d4af37, #c9960f);
+  color: #081410;
+}
+
+.choice-btn.existing-user:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+}
+
+.btn-icon {
+  font-size: 20px;
+}
+
+.btn-text {
+  flex: 1;
+}
+
+.modal-footer {
+  color: #7d9b8f;
+  font-size: 12px;
+  margin: 0;
+}
