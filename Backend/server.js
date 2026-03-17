@@ -168,3 +168,5 @@ server.listen(PORT, () => { // 👈 استخدم server.listen بدل app.listen
   console.log(`║  💬 WebSocket: ws://localhost:${PORT}` + " ".repeat(36 - PORT.toString().length) + "║");
   console.log("╚" + "═".repeat(58) + "╝\n");
 });
+
+module.exports = app;
